@@ -8,7 +8,7 @@
   ];
 
   boot.extraModprobeConfig = ''
-    options v4l2loopback devices=2 video_nr=2,3 exclusive_caps=1
+    options v4l2loopback devices=2 video_nr=2,3 exclusive_caps=1,1
   '';
 
   environment.systemPackages = with pkgs; [

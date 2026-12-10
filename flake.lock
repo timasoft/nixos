@@ -9,11 +9,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795577923,
-        "narHash": "sha256-cTzaJKmWkvCQ7GcXrAkwmvxMNJlNdisyvjTQ2v8TRGg=",
+        "lastModified": 1796925542,
+        "narHash": "sha256-2btQ13Pvz18u2anVrLqWDzN8XEKjYTxe21+AY3y4jvo=",
         "owner": "timasoft",
         "repo": "ambiway",
-        "rev": "4f65efa75f46c3dab52a81e160e76cd539f4b2c3",
+        "rev": "9ca550a564d05c44c282f1d196adf58e1774fddf",
         "type": "github"
       },
       "original": {
