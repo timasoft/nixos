@@ -65,6 +65,7 @@
     unstable.llamaPackages.llama-cpp
     unstable.opencode
     systemctl-tui
+    gh
   ];
 
   fonts.packages = with pkgs; [
