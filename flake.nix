@@ -23,9 +23,9 @@
     zapret-rust.url = "github:Sergeydigl3/zapret-discord-youtube-rust";
     zapret-rust.inputs.nixpkgs.follows = "nixpkgs";
     vinsa-tablet.url = "github:timasoft/Tablet-VINSA-1060-Plus-Linux-Driver";
-    # The repo root has no flake.nix (only tools/nix/flake.nix, a dev shell), so it is a source input.
-    strata.url = "github:Niko1221/Strata";
-    strata.flake = false;
+    # The repo has no flake.nix, so it is a source input.
+    rustingstrata.url = "github:RustingStudio/RustingStrata";
+    rustingstrata.flake = false;
   };
 
   outputs = {
@@ -44,7 +44,7 @@
     cava-bg,
     zapret-rust,
     vinsa-tablet,
-    strata,
+    rustingstrata,
     ...
   }:
   let
@@ -85,14 +85,14 @@
     };
     ambiwayPkg = ambiway.packages.${system}.default;
     comfyuiPackage = comfy.packages.${system}.comfyui-nvidia;
-    # Built from the CUDA 13.0 set of the unstable channel: nvcc 13 wants that set's host compiler,
-    # and the package takes its stdenv from the cudaPkg it is given.
-    strataPkg = unstablePkgs.callPackage ./pkgs/strata.nix {
-      strataSrc = strata;
-      cudaPkg = unstablePkgs.cudaPackages_13_0;
+    rustingstrataPkg = unstablePkgs.callPackage ./pkgs/rustingstrata.nix {
+      rustingstrataSrc = rustingstrata;
+      cudaPkg = unstablePkgs.cudaPackages;
     };
   in {
-    packages."${system}".strata = strataPkg;
+    packages."${system}" = {
+      rustingstrata = rustingstrataPkg;
+    };
 
     nixosConfigurations.timofey = nixpkgs.lib.nixosSystem {
       inherit system;
@@ -115,7 +115,7 @@
         vinsa-tablet.nixosModules.vinsa-tablet
       ];
       specialArgs = {
-        inherit comfyuiPackage strataPkg;
+        inherit comfyuiPackage rustingstrataPkg;
         unstable = unstablePkgs;
         stable = pkgs;
       };

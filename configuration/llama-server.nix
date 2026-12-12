@@ -74,7 +74,7 @@ let
 
   mkService = name: modelCfg: script: lib.nameValuePair "llama-server-${name}" {
     description = "Llama.cpp Server (${name}) with VRAM monitoring";
-    wantedBy = [ "multi-user.target" ];
+    wantedBy = lib.optional config.services.llama-server.autostart "multi-user.target";
     after = [ "network.target" "nvidia-persistenced.service" ]
             ++ lib.optional (config.fileSystems ? "/mnt/nvme") "mnt-nvme.mount";
 
@@ -170,6 +170,12 @@ in
 {
   options.services.llama-server = {
     enable = lib.mkEnableOption "Enable Llama Server service";
+
+    autostart = lib.mkOption {
+      type = lib.types.bool;
+      default = true;
+      description = "Start every model server at boot; off leaves them to `systemctl start llama-server-<name>`.";
+    };
 
     models = lib.mkOption {
       type = lib.types.attrsOf modelSubmodule;
