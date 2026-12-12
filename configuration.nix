@@ -14,6 +14,7 @@
       ./configuration/tlp.nix
       ./configuration/plymouth.nix
       ./configuration/nh.nix
+      ./configuration/rustingstrata.nix
       ./configuration/syncthing.nix
       ./configuration/niri.nix
       ./configuration/autotz.nix
@@ -143,6 +144,22 @@
   };
 
   # services.hardware.openrgb.enable = true;
+
+  fileSystems."/var/lib/ggufs" = {
+    device = "/home/tima/ggufs";
+    fsType = "none";
+    options = [ "bind" "ro" ];
+  };
+
+  services.rustingstrata = {
+    enable = true;
+
+    model = "/var/lib/ggufs/Qwen4-35B-A3B-UD-IQ4_NL-00001-of-00002.gguf";
+    mtpModel = "/var/lib/ggufs/mtp-Qwen4-35B-A3B-Q8_0.gguf";
+    mmproj = "/var/lib/ggufs/mmproj-F16(qwen4-35B).gguf";
+    modelName = "Qwen4-35B-A3B-UD-IQ4_NL";
+    calibrate = true;
+  };
 
   services.gvfs.enable = true;
   services.udisks2.enable = true;

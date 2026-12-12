@@ -13,6 +13,9 @@
     nix-index-database.inputs.nixpkgs.follows = "nixpkgs";
     cava-bg.url = "github:timasoft/cava-bg";
     cava-bg.inputs.nixpkgs.follows = "nixpkgs";
+    # The repo has no flake.nix, so it is a source input.
+    rustingstrata.url = "github:RustingStudio/RustingStrata";
+    rustingstrata.flake = false;
   };
 
   outputs = {
@@ -25,6 +28,7 @@
     # dw-proton,
     nix-index-database,
     cava-bg,
+    rustingstrata,
     ...
   }:
   let
@@ -48,7 +52,15 @@
       config.permittedInsecurePackages = [ "pnpm-10.29.2" ];
       overlays = [ pipx-fix-overlay ];
     };
+    rustingstrataPkg = unstablePkgs.callPackage ./pkgs/rustingstrata.nix {
+      rustingstrataSrc = rustingstrata;
+      cudaPkg = unstablePkgs.cudaPackages;
+    };
   in {
+    packages."${system}" = {
+      rustingstrata = rustingstrataPkg;
+    };
+
     nixosConfigurations.timabook = nixpkgs.lib.nixosSystem {
       inherit system;
       modules = [
@@ -67,6 +79,7 @@
         # }
       ];
       specialArgs = {
+        inherit rustingstrataPkg;
         unstable = unstablePkgs;
         stable = pkgs;
       };

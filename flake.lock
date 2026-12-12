@@ -402,6 +402,7 @@
         "nixpkgs": "nixpkgs_2",
         "nixpkgs-unstable": "nixpkgs-unstable",
         "nixvim": "nixvim",
+        "rustingstrata": "rustingstrata",
         "stylix": "stylix"
       }
     },
@@ -419,6 +420,22 @@
         "owner": "rust-lang",
         "ref": "nightly",
         "repo": "rust-analyzer",
+        "type": "github"
+      }
+    },
+    "rustingstrata": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797000873,
+        "narHash": "sha256-5aLvVDwCOh3Dsxf4zm0gnZg88hdqPK7fgSqACkaai+g=",
+        "owner": "RustingStudio",
+        "repo": "RustingStrata",
+        "rev": "ca1ec6f62bf5f8623d67531ed8e1d572570932ba",
+        "type": "github"
+      },
+      "original": {
+        "owner": "RustingStudio",
+        "repo": "RustingStrata",
         "type": "github"
       }
     },
