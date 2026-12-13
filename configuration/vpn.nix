@@ -58,6 +58,8 @@ in
         rules = [
           { ip_cidr = [ "${s.vpsIp}/32" ]; outbound = "direct-out"; }
           { ip_is_private = true; outbound = "direct-out"; }
+          # Keep IP geolocation on the real connection, not the VPS.
+          { domain_suffix = [ "ipinfo.io" ]; outbound = "direct-out"; }
         ];
         final = "proxy-out";
         auto_detect_interface = true;

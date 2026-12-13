@@ -5,10 +5,9 @@
     description = "Set timezone based on public IP";
     serviceConfig.Type = "oneshot";
     script = ''
-      tz=$(${pkgs.curl}/bin/curl -s --connect-timeout 5 http://ip-api.com/json/?fields=timezone | ${pkgs.jq}/bin/jq -r .timezone)
-      if [[ -n "$tz" && "$tz" != "null" ]]; then
-        ${pkgs.systemd}/bin/timedatectl set-timezone "$tz"
-      fi
+      tz=$(${pkgs.curl}/bin/curl -fsS --max-time 10 https://ipinfo.io/timezone)
+      echo "Detected timezone: $tz"
+      ${pkgs.systemd}/bin/timedatectl set-timezone "$tz"
     '';
   };
 
