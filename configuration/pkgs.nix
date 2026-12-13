@@ -61,6 +61,7 @@
     cava
     delta
     unstable.opencode
+    rom
   ];
 
   fonts.packages = with pkgs; [
