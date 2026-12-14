@@ -66,6 +66,7 @@
     unstable.opencode
     systemctl-tui
     gh
+    rom
   ];
 
   fonts.packages = with pkgs; [
