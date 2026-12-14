@@ -1,14 +1,12 @@
 {
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
-    home-manager.url = "github:nix-community/home-manager/release-26.05";
+    home-manager.url = "github:nix-community/home-manager/release-26.11";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
-    home-manager-master.url = "github:nix-community/home-manager/master";
-    home-manager-master.inputs.nixpkgs.follows = "nixpkgs-unstable";
-    nixvim.url = "github:nix-community/nixvim/nixos-26.05";
+    nixvim.url = "github:nix-community/nixvim/nixos-26.11";
     # nixvim.inputs.nixpkgs.follows = "nixpkgs";
-    stylix.url = "github:nix-community/stylix/release-26.05";
+    stylix.url = "github:nix-community/stylix/release-26.11";
     stylix.inputs.nixpkgs.follows = "nixpkgs";
     dw-proton.url = "github:imaviso/dwproton-flake";
     nix-index-database.url = "github:nix-community/nix-index-database";
@@ -33,7 +31,6 @@
     nixpkgs,
     nixpkgs-unstable,
     home-manager,
-    home-manager-master,
     nixvim,
     stylix,
     dw-proton,
@@ -127,13 +124,10 @@
         inherit ambiwayPkg;
         inherit nixvim;
         unstable = unstablePkgs;
-        hmMaster = home-manager-master.outPath;
       };
       modules = [
         nixvim.homeModules.nixvim
         stylix.homeModules.stylix
-        (home-manager-master + "/modules/programs/noctalia/default.nix")
-        ./home/herdr-master.nix
         cava-bg.homeManagerModules.cava-bg
         ./home.nix
       ];

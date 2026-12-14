@@ -49,6 +49,7 @@
       swaync.enable = false;
       hyprlock.enable = false;
       wofi.enable = false;
+      noctalia.enable = false;
       kitty.variant256Colors = true;
     };
   };
