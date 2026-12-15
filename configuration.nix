@@ -100,6 +100,7 @@
 
   systemd.tmpfiles.rules = [
     "d /home/tima 0711 tima users -"
+    "d /mnt/nvme/rustingstrata/stratapc 0770 rustingstrata rustingstrata -"
   ];
 
   environment.variables.EDITOR = "nvim";
@@ -178,6 +179,11 @@
     mmproj = "/mnt/nvme/ggufs/mmproj-F16(qwen4-35B).gguf";
     modelName = "Qwen4-35B-A3B-UD-IQ4_NL";
     calibrate = true;
+    engineArgs = [
+      "--cache-ram" "16384"
+      "--prompt-cache" "/mnt/nvme/rustingstrata/stratapc/"
+      "--vram-margin" "1024"
+    ];
   };
 
   services.gvfs.enable = true;
