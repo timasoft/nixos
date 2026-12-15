@@ -47,7 +47,6 @@
     # hyprsysteminfo
     gpu-screen-recorder-gtk
     libqalculate
-    swappy
     wget
     wf-recorder
     byedpi

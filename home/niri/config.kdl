@@ -267,7 +267,7 @@ binds {
 
     // ======== CLIPBOARD ========
     Mod+V hotkey-overlay-title="Clipboard" { spawn-sh "cliphist list | wofi --dmenu --cache-file=/dev/null | cliphist decode | wl-copy"; }
-    Mod+Shift+V hotkey-overlay-title="Clipboard with swappy" { spawn-sh "cliphist list | wofi --dmenu --cache-file=/dev/null | cliphist decode | swappy -f -"; }
+    Mod+Shift+V hotkey-overlay-title="Clipboard with Noctalia" { spawn-sh "f=$(mktemp --suffix=.png); cliphist list | wofi --dmenu --cache-file=/dev/null | cliphist decode > $f && [ -s $f ] && noctalia msg annotate $f"; }
 
     // ======== SCREENSHOTS ========
     Insert { screenshot; }
