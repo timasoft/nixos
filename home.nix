@@ -24,6 +24,7 @@
     ./home/herdr.nix
     ./home/opencode.nix
     ./home/xdg.nix
+    ./home/vencord.nix
   ];
 
   xdg.configFile."fontconfig/conf.d/99-monocraft.conf".text = ''
