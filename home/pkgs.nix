@@ -16,6 +16,7 @@
     libreoffice
     gimp
     kdePackages.kdenlive
+    loupe
     tauon
     unstable.nautilus
   ];
