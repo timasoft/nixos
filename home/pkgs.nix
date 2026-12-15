@@ -16,6 +16,7 @@
     libreoffice
     git-lfs
     gimp
+    loupe
     # kdePackages.kdenlive
     tauon
     ambiwayPkg
