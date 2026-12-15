@@ -44,9 +44,6 @@
     # hyprsysteminfo
     gpu-screen-recorder-gtk
     libqalculate
-    swappy
-    wofi-emoji
-    wofi-power-menu
     wget
     byedpi
     adwsteamgtk
