@@ -18,7 +18,7 @@
       "application/pdf" = "firefox.desktop";
 
       # File manager
-      "inode/directory" = "org.gnome.Nautilus.desktop";
+      "inode/directory" = "dev.noctalia.luciole.desktop";
 
       # Images
       "image/*" = "org.gnome.Loupe.desktop";
@@ -68,20 +68,20 @@
       "application/vnd.openxmlformats-officedocument.presentationml.presentation" = "impress.desktop";
       "application/vnd.oasis.opendocument.presentation" = "impress.desktop";
 
-      # Archives (Nautilus browses/extracts)
-      "application/zip" = "org.gnome.Nautilus.desktop";
-      "application/x-tar" = "org.gnome.Nautilus.desktop";
-      "application/gzip" = "org.gnome.Nautilus.desktop";
-      "application/x-bzip2" = "org.gnome.Nautilus.desktop";
-      "application/x-7z-compressed" = "org.gnome.Nautilus.desktop";
-      "application/vnd.rar" = "org.gnome.Nautilus.desktop";
-      "application/x-xz" = "org.gnome.Nautilus.desktop";
-      "application/zstd" = "org.gnome.Nautilus.desktop";
-      "application/x-lzma" = "org.gnome.Nautilus.desktop";
-      "application/x-compressed-tar" = "org.gnome.Nautilus.desktop";
-      "application/x-bzip-compressed-tar" = "org.gnome.Nautilus.desktop";
-      "application/x-xz-compressed-tar" = "org.gnome.Nautilus.desktop";
-      "application/x-zstd-compressed-tar" = "org.gnome.Nautilus.desktop";
+      # Archives (Luciole browses/extracts)
+      "application/zip" = "dev.noctalia.luciole.desktop";
+      "application/x-tar" = "dev.noctalia.luciole.desktop";
+      "application/gzip" = "dev.noctalia.luciole.desktop";
+      "application/x-bzip2" = "dev.noctalia.luciole.desktop";
+      "application/x-7z-compressed" = "dev.noctalia.luciole.desktop";
+      "application/vnd.rar" = "dev.noctalia.luciole.desktop";
+      "application/x-xz" = "dev.noctalia.luciole.desktop";
+      "application/zstd" = "dev.noctalia.luciole.desktop";
+      "application/x-lzma" = "dev.noctalia.luciole.desktop";
+      "application/x-compressed-tar" = "dev.noctalia.luciole.desktop";
+      "application/x-bzip-compressed-tar" = "dev.noctalia.luciole.desktop";
+      "application/x-xz-compressed-tar" = "dev.noctalia.luciole.desktop";
+      "application/x-zstd-compressed-tar" = "dev.noctalia.luciole.desktop";
 
       # Messengers
       "x-scheme-handler/tg" = "org.telegram.desktop.desktop";
