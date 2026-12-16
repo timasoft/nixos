@@ -180,7 +180,7 @@
     modelName = "Qwen4-35B-A3B-UD-IQ4_NL";
     calibrate = true;
     engineArgs = [
-      "--cache-ram" "16384"
+      "--cache-ram" "8192"
       "--prompt-cache" "/mnt/nvme/rustingstrata/stratapc/"
       "--vram-margin" "1024"
     ];
