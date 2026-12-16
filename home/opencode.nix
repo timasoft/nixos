@@ -1,5 +1,28 @@
 { config, pkgs, unstable, ... }:
 
+let
+  # Helpers: build a full shell permission rule from just the resource pattern.
+  allow = resource: { action = "shell"; resource = resource; effect = "allow"; };
+  deny = resource: { action = "shell"; resource = resource; effect = "deny"; };
+
+  gitMutating = [
+    "add" "am" "apply" "checkout" "cherry-pick" "clean" "commit" "config"
+    "filter-branch" "filter-repo" "gc" "maintenance" "merge" "mv" "pack-refs"
+    "prune" "pull" "push" "rebase" "repack" "replace" "reset" "restore"
+    "revert" "rm" "switch" "symbolic-ref" "update-ref"
+  ];
+
+  # Prefixes that can precede a subcommand and slip past `git <subcommand>`-
+  # anchored rules. "" is the bare form; "-C *" covers `git -C <path>`.
+  gitPrefixes = [
+    "" "-C *" "--no-pager" "-c *" "--git-dir=*" "--work-tree=*"
+    "--bare" "-p" "--paginate" "--namespace=*"
+  ];
+  # One deny rule per (prefix, subcommand) pair, e.g. "git -C * commit *".
+  gitMutationDenies = builtins.concatMap (prefix:
+    map (cmd: deny "git ${if prefix == "" then "" else prefix + " "}${cmd} *")
+      gitMutating) gitPrefixes;
+in
 {
   programs.opencode = {
     enable = true;
@@ -13,248 +36,303 @@
         { action = "shell"; resource = "*"; effect = "ask"; }
 
         # File search and navigation
-        { action = "shell"; resource = "fd *"; effect = "allow"; }
-        { action = "shell"; resource = "rg *"; effect = "allow"; }
-        { action = "shell"; resource = "grep *"; effect = "allow"; }
-        { action = "shell"; resource = "ls *"; effect = "allow"; }
-        { action = "shell"; resource = "tree *"; effect = "allow"; }
-        { action = "shell"; resource = "pwd"; effect = "allow"; }
-        { action = "shell"; resource = "file *"; effect = "allow"; }
-        { action = "shell"; resource = "stat *"; effect = "allow"; }
-        { action = "shell"; resource = "which *"; effect = "allow"; }
-        { action = "shell"; resource = "whereis *"; effect = "allow"; }
+        (allow "fd *")
+        (allow "rg *")
+        (allow "grep *")
+        (allow "ls *")
+        (allow "tree *")
+        (allow "pwd")
+        (allow "file *")
+        (allow "stat *")
+        (allow "which *")
+        (allow "whereis *")
 
         # Text processing
-        { action = "shell"; resource = "cat *"; effect = "allow"; }
-        { action = "shell"; resource = "head *"; effect = "allow"; }
-        { action = "shell"; resource = "tail *"; effect = "allow"; }
-        { action = "shell"; resource = "sort *"; effect = "allow"; }
-        { action = "shell"; resource = "uniq *"; effect = "allow"; }
-        { action = "shell"; resource = "wc *"; effect = "allow"; }
-        { action = "shell"; resource = "cut *"; effect = "allow"; }
-        { action = "shell"; resource = "tr *"; effect = "allow"; }
-        { action = "shell"; resource = "awk *"; effect = "allow"; }
-        { action = "shell"; resource = "echo *"; effect = "allow"; }
+        (allow "cat *")
+        (allow "head *")
+        (allow "tail *")
+        (allow "sort *")
+        (allow "uniq *")
+        (allow "wc *")
+        (allow "cut *")
+        (allow "tr *")
+        (allow "awk *")
+        (allow "echo *")
 
         # Inspection
-        { action = "shell"; resource = "sed -n *"; effect = "allow"; }
-        { action = "shell"; resource = "printf *"; effect = "allow"; }
-        { action = "shell"; resource = "jq *"; effect = "allow"; }
-        { action = "shell"; resource = "strings *"; effect = "allow"; }
-        { action = "shell"; resource = "od *"; effect = "allow"; }
-        { action = "shell"; resource = "objdump *"; effect = "allow"; }
-        { action = "shell"; resource = "comm *"; effect = "allow"; }
-        { action = "shell"; resource = "readlink *"; effect = "allow"; }
-        { action = "shell"; resource = "nl *"; effect = "allow"; }
-        { action = "shell"; resource = "tar -t*"; effect = "allow"; }
-        { action = "shell"; resource = "sleep *"; effect = "allow"; }
-        { action = "shell"; resource = "true"; effect = "allow"; }
+        (allow "sed -n *")
+        (allow "printf *")
+        (allow "jq *")
+        (allow "strings *")
+        (allow "od *")
+        (allow "objdump *")
+        (allow "comm *")
+        (allow "readlink *")
+        (allow "nl *")
+        (allow "tar -t*")
+        (allow "sleep *")
+        (allow "true")
 
         # Git
-        { action = "shell"; resource = "git status *"; effect = "allow"; }
-        { action = "shell"; resource = "git diff *"; effect = "allow"; }
-        { action = "shell"; resource = "git log *"; effect = "allow"; }
-        { action = "shell"; resource = "git show *"; effect = "allow"; }
-        { action = "shell"; resource = "git branch"; effect = "allow"; }
-        { action = "shell"; resource = "git tag"; effect = "allow"; }
-        { action = "shell"; resource = "git remote"; effect = "allow"; }
-        { action = "shell"; resource = "git stash list *"; effect = "allow"; }
-        { action = "shell"; resource = "git reflog"; effect = "allow"; }
-        { action = "shell"; resource = "git reflog show *"; effect = "allow"; }
-        { action = "shell"; resource = "git reflog exists *"; effect = "allow"; }
-        { action = "shell"; resource = "git branch -a"; effect = "allow"; }
-        { action = "shell"; resource = "git branch -r"; effect = "allow"; }
-        { action = "shell"; resource = "git branch --show-current *"; effect = "allow"; }
-        { action = "shell"; resource = "git ls-files *"; effect = "allow"; }
-        { action = "shell"; resource = "git remote -v"; effect = "allow"; }
-        { action = "shell"; resource = "git --no-pager diff *"; effect = "allow"; }
-        { action = "shell"; resource = "git --no-pager show *"; effect = "allow"; }
-        { action = "shell"; resource = "git -C * log *"; effect = "allow"; }
-        { action = "shell"; resource = "git -C * status *"; effect = "allow"; }
-        { action = "shell"; resource = "git -C * diff *"; effect = "allow"; }
-        { action = "shell"; resource = "git -C * show *"; effect = "allow"; }
-        { action = "shell"; resource = "git -C * shortlog *"; effect = "allow"; }
-        { action = "shell"; resource = "git -C * rev-list *"; effect = "allow"; }
+        (allow "git status *")
+        (allow "git diff *")
+        (allow "git log *")
+        (allow "git show *")
+        (allow "git branch")
+        (allow "git tag")
+        (allow "git remote")
+        (allow "git stash list *")
+        (allow "git reflog")
+        (allow "git reflog show *")
+        (allow "git reflog exists *")
+        (allow "git branch -a")
+        (allow "git branch -r")
+        (allow "git branch --show-current *")
+        (allow "git ls-files *")
+        (allow "git remote -v")
+        (allow "git --no-pager diff *")
+        (allow "git --no-pager show *")
+        (allow "git -C * log *")
+        (allow "git -C * status *")
+        (allow "git -C * diff *")
+        (allow "git -C * show *")
+        (allow "git -C * shortlog *")
+        (allow "git -C * rev-list *")
+
+        # GitHub CLI
+        (allow "gh pr list *")
+        (allow "gh pr view *")
+        (allow "gh pr diff *")
+        (allow "gh pr checks *")
+        (allow "gh pr status")
+        (allow "gh issue list *")
+        (allow "gh issue view *")
+        (allow "gh repo view *")
+        (allow "gh repo list *")
+        (allow "gh search *")
+        (allow "gh release list *")
+        (allow "gh run list *")
+        (allow "gh run view *")
+        (allow "gh workflow list *")
+        (allow "gh label list *")
+        (allow "gh auth status")
+        (allow "gh status")
 
         # System info
-        { action = "shell"; resource = "whoami"; effect = "allow"; }
-        { action = "shell"; resource = "date *"; effect = "allow"; }
-        { action = "shell"; resource = "uname *"; effect = "allow"; }
-        { action = "shell"; resource = "uptime"; effect = "allow"; }
-        { action = "shell"; resource = "free *"; effect = "allow"; }
-        { action = "shell"; resource = "df *"; effect = "allow"; }
-        { action = "shell"; resource = "du *"; effect = "allow"; }
-        { action = "shell"; resource = "ps *"; effect = "allow"; }
-        { action = "shell"; resource = "pgrep *"; effect = "allow"; }
-        { action = "shell"; resource = "env"; effect = "allow"; }
-        { action = "shell"; resource = "printenv *"; effect = "allow"; }
+        (allow "whoami")
+        (allow "date *")
+        (allow "uname *")
+        (allow "uptime")
+        (allow "free *")
+        (allow "df *")
+        (allow "du *")
+        (allow "ps *")
+        (allow "pgrep *")
+        (allow "env")
+        (allow "printenv *")
 
         # Cargo
-        { action = "shell"; resource = "cargo check *"; effect = "allow"; }
-        { action = "shell"; resource = "cargo clippy *"; effect = "allow"; }
-        { action = "shell"; resource = "cargo fmt *"; effect = "allow"; }
-        { action = "shell"; resource = "cargo test *"; effect = "allow"; }
-        { action = "shell"; resource = "cargo build *"; effect = "allow"; }
-        { action = "shell"; resource = "cargo tree *"; effect = "allow"; }
-        { action = "shell"; resource = "cargo metadata *"; effect = "allow"; }
+        (allow "cargo check *")
+        (allow "cargo clippy *")
+        (allow "cargo fmt *")
+        (allow "cargo test *")
+        (allow "cargo build *")
+        (allow "cargo tree *")
+        (allow "cargo metadata *")
 
         # Nix
-        { action = "shell"; resource = "nix eval *"; effect = "allow"; }
-        { action = "shell"; resource = "nix search *"; effect = "allow"; }
-        { action = "shell"; resource = "nix --version"; effect = "allow"; }
-        { action = "shell"; resource = "nix build *"; effect = "allow"; }
-        { action = "shell"; resource = "nix flake show *"; effect = "allow"; }
-        { action = "shell"; resource = "nix flake metadata *"; effect = "allow"; }
-        { action = "shell"; resource = "nix flake check *"; effect = "allow"; }
-        { action = "shell"; resource = "nix derivation show *"; effect = "allow"; }
-        { action = "shell"; resource = "nix path-info *"; effect = "allow"; }
-        { action = "shell"; resource = "nix why-depends *"; effect = "allow"; }
-        { action = "shell"; resource = "nix flake update *"; effect = "allow"; }
-        { action = "shell"; resource = "nix flake lock *"; effect = "allow"; }
+        (allow "nix eval *")
+        (allow "nix search *")
+        (allow "nix --version")
+        (allow "nix build *")
+        (allow "nix flake show *")
+        (allow "nix flake metadata *")
+        (allow "nix flake check *")
+        (allow "nix derivation show *")
+        (allow "nix path-info *")
+        (allow "nix why-depends *")
+        (allow "nix flake update *")
+        (allow "nix flake lock *")
 
         # Network
-        { action = "shell"; resource = "ping *"; effect = "allow"; }
-        { action = "shell"; resource = "nslookup *"; effect = "allow"; }
-        { action = "shell"; resource = "dig *"; effect = "allow"; }
-        { action = "shell"; resource = "ss *"; effect = "allow"; }
-        { action = "shell"; resource = "ip addr"; effect = "allow"; }
-        { action = "shell"; resource = "ip route show"; effect = "allow"; }
+        (allow "ping *")
+        (allow "nslookup *")
+        (allow "dig *")
+        (allow "ss *")
+        (allow "ip addr")
+        (allow "ip route show")
 
         { action = "external_directory"; resource = "*"; effect = "ask"; }
 
         # Deny: system mutation / destructive
-        { action = "shell"; resource = "find *"; effect = "deny"; }
-        { action = "shell"; resource = "sudo *"; effect = "deny"; }
-        { action = "shell"; resource = "nh os switch *"; effect = "deny"; }
-        { action = "shell"; resource = "nh os boot *"; effect = "deny"; }
-        { action = "shell"; resource = "nh os test *"; effect = "deny"; }
-        { action = "shell"; resource = "nh os rollback *"; effect = "deny"; }
-        { action = "shell"; resource = "nh home switch *"; effect = "deny"; }
-        { action = "shell"; resource = "nh clean *"; effect = "deny"; }
-        { action = "shell"; resource = "nixos-rebuild switch *"; effect = "deny"; }
-        { action = "shell"; resource = "nixos-rebuild boot *"; effect = "deny"; }
-        { action = "shell"; resource = "nixos-rebuild test *"; effect = "deny"; }
-        { action = "shell"; resource = "home-manager switch *"; effect = "deny"; }
-        { action = "shell"; resource = "home-manager remove-generations *"; effect = "deny"; }
-        { action = "shell"; resource = "nix-collect-garbage *"; effect = "deny"; }
-        { action = "shell"; resource = "reboot *"; effect = "deny"; }
-        { action = "shell"; resource = "poweroff *"; effect = "deny"; }
-        { action = "shell"; resource = "shutdown *"; effect = "deny"; }
-        { action = "shell"; resource = "suspend *"; effect = "deny"; }
-        { action = "shell"; resource = "hibernate *"; effect = "deny"; }
-
-        # Git mutations
-        { action = "shell"; resource = "git add *"; effect = "deny"; }
-        { action = "shell"; resource = "git commit *"; effect = "deny"; }
-        { action = "shell"; resource = "git push *"; effect = "deny"; }
-        { action = "shell"; resource = "git pull *"; effect = "deny"; }
-        { action = "shell"; resource = "git reset *"; effect = "deny"; }
-        { action = "shell"; resource = "git checkout *"; effect = "deny"; }
-        { action = "shell"; resource = "git switch *"; effect = "deny"; }
-        { action = "shell"; resource = "git restore *"; effect = "deny"; }
-        { action = "shell"; resource = "git merge *"; effect = "deny"; }
-        { action = "shell"; resource = "git rebase *"; effect = "deny"; }
-        { action = "shell"; resource = "git cherry-pick *"; effect = "deny"; }
-        { action = "shell"; resource = "git revert *"; effect = "deny"; }
-        { action = "shell"; resource = "git clean *"; effect = "deny"; }
-        { action = "shell"; resource = "git rm *"; effect = "deny"; }
-        { action = "shell"; resource = "git mv *"; effect = "deny"; }
-        { action = "shell"; resource = "git am *"; effect = "deny"; }
-        { action = "shell"; resource = "git apply *"; effect = "deny"; }
-        { action = "shell"; resource = "git filter-branch *"; effect = "deny"; }
-        { action = "shell"; resource = "git filter-repo *"; effect = "deny"; }
-        { action = "shell"; resource = "git gc *"; effect = "deny"; }
-        { action = "shell"; resource = "git prune *"; effect = "deny"; }
-        { action = "shell"; resource = "git repack *"; effect = "deny"; }
-        { action = "shell"; resource = "git pack-refs *"; effect = "deny"; }
-        { action = "shell"; resource = "git maintenance *"; effect = "deny"; }
-        { action = "shell"; resource = "git update-ref *"; effect = "deny"; }
-        { action = "shell"; resource = "git symbolic-ref *"; effect = "deny"; }
-        { action = "shell"; resource = "git replace *"; effect = "deny"; }
-        { action = "shell"; resource = "git config *"; effect = "deny"; }
+        (deny "find *")
+        (deny "sudo *")
+        (deny "nh os switch *")
+        (deny "nh os boot *")
+        (deny "nh os test *")
+        (deny "nh os rollback *")
+        (deny "nh home switch *")
+        (deny "nh clean *")
+        (deny "nixos-rebuild switch *")
+        (deny "nixos-rebuild boot *")
+        (deny "nixos-rebuild test *")
+        (deny "home-manager switch *")
+        (deny "home-manager remove-generations *")
+        (deny "nix-collect-garbage *")
+        (deny "reboot *")
+        (deny "poweroff *")
+        (deny "shutdown *")
+        (deny "suspend *")
+        (deny "hibernate *")
 
         # Git stash
-        { action = "shell"; resource = "git stash"; effect = "deny"; }
-        { action = "shell"; resource = "git stash push *"; effect = "deny"; }
-        { action = "shell"; resource = "git stash pop *"; effect = "deny"; }
-        { action = "shell"; resource = "git stash apply *"; effect = "deny"; }
-        { action = "shell"; resource = "git stash drop *"; effect = "deny"; }
-        { action = "shell"; resource = "git stash clear *"; effect = "deny"; }
-        { action = "shell"; resource = "git stash save *"; effect = "deny"; }
-        { action = "shell"; resource = "git stash create *"; effect = "deny"; }
-        { action = "shell"; resource = "git stash store *"; effect = "deny"; }
+        (deny "git stash")
+        (deny "git stash push *")
+        (deny "git stash pop *")
+        (deny "git stash apply *")
+        (deny "git stash drop *")
+        (deny "git stash clear *")
+        (deny "git stash save *")
+        (deny "git stash create *")
+        (deny "git stash store *")
 
         # Git branch mutations
-        { action = "shell"; resource = "git branch -d *"; effect = "deny"; }
-        { action = "shell"; resource = "git branch -D *"; effect = "deny"; }
-        { action = "shell"; resource = "git branch --delete *"; effect = "deny"; }
-        { action = "shell"; resource = "git branch -m *"; effect = "deny"; }
-        { action = "shell"; resource = "git branch -M *"; effect = "deny"; }
-        { action = "shell"; resource = "git branch --move *"; effect = "deny"; }
-        { action = "shell"; resource = "git branch -c *"; effect = "deny"; }
-        { action = "shell"; resource = "git branch -C *"; effect = "deny"; }
-        { action = "shell"; resource = "git branch --copy *"; effect = "deny"; }
-        { action = "shell"; resource = "git branch -f *"; effect = "deny"; }
-        { action = "shell"; resource = "git branch --force *"; effect = "deny"; }
-        { action = "shell"; resource = "git branch -u *"; effect = "deny"; }
-        { action = "shell"; resource = "git branch --set-upstream-to *"; effect = "deny"; }
-        { action = "shell"; resource = "git branch --unset-upstream *"; effect = "deny"; }
-        { action = "shell"; resource = "git branch --edit-description *"; effect = "deny"; }
+        (deny "git branch -d *")
+        (deny "git branch -D *")
+        (deny "git branch --delete *")
+        (deny "git branch -m *")
+        (deny "git branch -M *")
+        (deny "git branch --move *")
+        (deny "git branch -c *")
+        (deny "git branch -C *")
+        (deny "git branch --copy *")
+        (deny "git branch -f *")
+        (deny "git branch --force *")
+        (deny "git branch -u *")
+        (deny "git branch --set-upstream-to *")
+        (deny "git branch --unset-upstream *")
+        (deny "git branch --edit-description *")
 
         # Git tag mutations
-        { action = "shell"; resource = "git tag ?*"; effect = "deny"; }
+        (deny "git tag ?*")
 
         # Git remote mutations
-        { action = "shell"; resource = "git remote add *"; effect = "deny"; }
-        { action = "shell"; resource = "git remote remove *"; effect = "deny"; }
-        { action = "shell"; resource = "git remote rename *"; effect = "deny"; }
-        { action = "shell"; resource = "git remote set-url *"; effect = "deny"; }
-        { action = "shell"; resource = "git remote set-head *"; effect = "deny"; }
-        { action = "shell"; resource = "git remote set-branches *"; effect = "deny"; }
-        { action = "shell"; resource = "git remote prune *"; effect = "deny"; }
-        { action = "shell"; resource = "git remote update *"; effect = "deny"; }
+        (deny "git remote add *")
+        (deny "git remote remove *")
+        (deny "git remote rename *")
+        (deny "git remote set-url *")
+        (deny "git remote set-head *")
+        (deny "git remote set-branches *")
+        (deny "git remote prune *")
+        (deny "git remote update *")
 
         # Git reflog mutations
-        { action = "shell"; resource = "git reflog expire *"; effect = "deny"; }
-        { action = "shell"; resource = "git reflog delete *"; effect = "deny"; }
+        (deny "git reflog expire *")
+        (deny "git reflog delete *")
 
         # Git worktree mutations
-        { action = "shell"; resource = "git worktree add *"; effect = "deny"; }
-        { action = "shell"; resource = "git worktree remove *"; effect = "deny"; }
-        { action = "shell"; resource = "git worktree move *"; effect = "deny"; }
-        { action = "shell"; resource = "git worktree prune *"; effect = "deny"; }
+        (deny "git worktree add *")
+        (deny "git worktree remove *")
+        (deny "git worktree move *")
+        (deny "git worktree prune *")
 
         # Git submodule mutations
-        { action = "shell"; resource = "git submodule add *"; effect = "deny"; }
-        { action = "shell"; resource = "git submodule update *"; effect = "deny"; }
-        { action = "shell"; resource = "git submodule init *"; effect = "deny"; }
-        { action = "shell"; resource = "git submodule deinit *"; effect = "deny"; }
+        (deny "git submodule add *")
+        (deny "git submodule update *")
+        (deny "git submodule init *")
+        (deny "git submodule deinit *")
 
         # Git notes mutations
-        { action = "shell"; resource = "git notes add *"; effect = "deny"; }
-        { action = "shell"; resource = "git notes append *"; effect = "deny"; }
-        { action = "shell"; resource = "git notes remove *"; effect = "deny"; }
-        { action = "shell"; resource = "git notes edit *"; effect = "deny"; }
+        (deny "git notes add *")
+        (deny "git notes append *")
+        (deny "git notes remove *")
+        (deny "git notes edit *")
 
-        # Git mutations via `git -C <path>`
-        { action = "shell"; resource = "git -C * add *"; effect = "deny"; }
-        { action = "shell"; resource = "git -C * commit *"; effect = "deny"; }
-        { action = "shell"; resource = "git -C * push *"; effect = "deny"; }
-        { action = "shell"; resource = "git -C * pull *"; effect = "deny"; }
-        { action = "shell"; resource = "git -C * reset *"; effect = "deny"; }
-        { action = "shell"; resource = "git -C * checkout *"; effect = "deny"; }
-        { action = "shell"; resource = "git -C * switch *"; effect = "deny"; }
-        { action = "shell"; resource = "git -C * restore *"; effect = "deny"; }
-        { action = "shell"; resource = "git -C * merge *"; effect = "deny"; }
-        { action = "shell"; resource = "git -C * rebase *"; effect = "deny"; }
-        { action = "shell"; resource = "git -C * cherry-pick *"; effect = "deny"; }
-        { action = "shell"; resource = "git -C * revert *"; effect = "deny"; }
-        { action = "shell"; resource = "git -C * clean *"; effect = "deny"; }
-        { action = "shell"; resource = "git -C * rm *"; effect = "deny"; }
-        { action = "shell"; resource = "git -C * mv *"; effect = "deny"; }
-        { action = "shell"; resource = "git -C * am *"; effect = "deny"; }
-        { action = "shell"; resource = "git -C * apply *"; effect = "deny"; }
-      ];
+        # GitHub CLI mutations
+        (deny "gh pr checkout *")
+        (deny "gh pr merge *")
+        (deny "gh pr close *")
+        (deny "gh pr reopen *")
+        (deny "gh pr edit *")
+        (deny "gh pr comment *")
+        (deny "gh pr review *")
+        (deny "gh pr create *")
+        (deny "gh pr update-branch *")
+        (deny "gh pr ready *")
+        (deny "gh pr lock *")
+        (deny "gh pr unlock *")
+        (deny "gh issue create *")
+        (deny "gh issue close *")
+        (deny "gh issue reopen *")
+        (deny "gh issue edit *")
+        (deny "gh issue comment *")
+        (deny "gh issue transfer *")
+        (deny "gh issue lock *")
+        (deny "gh issue unlock *")
+        (deny "gh issue delete *")
+        (deny "gh repo create *")
+        (deny "gh repo delete *")
+        (deny "gh repo edit *")
+        (deny "gh repo archive *")
+        (deny "gh repo unarchive *")
+        (deny "gh repo clone *")
+        (deny "gh repo sync *")
+        (deny "gh repo rename *")
+        (deny "gh release create *")
+        (deny "gh release delete *")
+        (deny "gh release edit *")
+        (deny "gh release upload *")
+        (deny "gh workflow run *")
+        (deny "gh workflow enable *")
+        (deny "gh workflow disable *")
+        (deny "gh workflow delete *")
+        (deny "gh run cancel *")
+        (deny "gh run rerun *")
+        (deny "gh run delete *")
+        (deny "gh secret set *")
+        (deny "gh secret remove *")
+        (deny "gh secret delete *")
+        (deny "gh variable set *")
+        (deny "gh variable remove *")
+        (deny "gh variable delete *")
+        (deny "gh auth login *")
+        (deny "gh auth logout *")
+        (deny "gh auth refresh *")
+        (deny "gh alias set *")
+        (deny "gh alias delete *")
+        (deny "gh ssh-key add *")
+        (deny "gh ssh-key delete *")
+        (deny "gh gpg-key add *")
+        (deny "gh gpg-key delete *")
+        (deny "gh codespace create *")
+        (deny "gh codespace delete *")
+        (deny "gh codespace stop *")
+        (deny "gh codespace restart *")
+        (deny "gh extension install *")
+        (deny "gh extension remove *")
+        (deny "gh extension upgrade *")
+        (deny "gh gist create *")
+        (deny "gh gist edit *")
+        (deny "gh label create *")
+        (deny "gh label delete *")
+        (deny "gh label edit *")
+        (deny "gh cache delete *")
+        # gh api mutating methods
+        (deny "gh api -X POST *")
+        (deny "gh api -X PUT *")
+        (deny "gh api -X PATCH *")
+        (deny "gh api -X DELETE *")
+        (deny "gh api --method POST *")
+        (deny "gh api --method PUT *")
+        (deny "gh api --method PATCH *")
+        (deny "gh api --method DELETE *")
+        (deny "gh api -F *")
+        (deny "gh api --raw-field *")
+        (deny "gh api --field *")
+      ]
+      # All git mutation denies (bare, -C, and global-option prefixes) are
+      # generated from `gitMutating` x `gitPrefixes` in the let-block above.
+      ++ gitMutationDenies;
 
       providers = {
         rustingstrata = {
