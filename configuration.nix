@@ -173,6 +173,7 @@
 
   services.rustingstrata = {
     enable = true;
+    host = "0.0.0.0";
 
     model = "/mnt/nvme/ggufs/Qwen4-35B-A3B-UD-IQ4_NL-00001-of-00002.gguf";
     mtpModel = "/mnt/nvme/ggufs/mtp-Qwen4-35B-A3B-Q8_0.gguf";

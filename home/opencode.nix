@@ -1,6 +1,8 @@
 { config, pkgs, unstable, ... }:
 
 let
+  s = import /home/tima/secrets/opencode.nix;
+
   # Helpers: build a full shell permission rule from just the resource pattern.
   allow = resource: { action = "shell"; resource = resource; effect = "allow"; };
   deny = resource: { action = "shell"; resource = resource; effect = "deny"; };
@@ -336,11 +338,11 @@ in
 
       providers = {
         rustingstrata = {
-          name = "RustingStrata (local)";
+          name = "RustingStrata (router)";
           package = "@opencode/ai/providers/openai-compatible";
           settings = {
-            baseURL = "http://127.0.0.1:8080/v1";
-            apiKey = "rustingstrata-local";
+            baseURL = s.baseURL;
+            apiKey = s.apiKey;
           };
           models = {
             qwen4-35b-a3b = {
