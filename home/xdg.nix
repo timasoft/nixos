@@ -94,5 +94,8 @@
       "x-scheme-handler/steam" = "steam.desktop";
       "x-scheme-handler/steamlink" = "steam.desktop";
     };
+    associations.added = {
+      "application/pdf" = [ "firefox.desktop" ];
+    };
   };
 }
