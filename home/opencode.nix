@@ -137,6 +137,7 @@ in
         (allow "cargo check *")
         (allow "cargo clippy *")
         (allow "cargo fmt *")
+        (allow "rustfmt *")
         (allow "cargo test *")
         (allow "cargo build *")
         (allow "cargo tree *")
