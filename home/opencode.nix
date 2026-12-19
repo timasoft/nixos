@@ -68,6 +68,7 @@ in
         (allow "strings *")
         (allow "od *")
         (allow "objdump *")
+        (allow "pkg-config *")
         (allow "comm *")
         (allow "readlink *")
         (allow "nl *")
@@ -142,6 +143,7 @@ in
         (allow "cargo build *")
         (allow "cargo tree *")
         (allow "cargo metadata *")
+        (allow "rustc *")
 
         # Nix
         (allow "nix eval *")
