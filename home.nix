@@ -9,6 +9,7 @@
     ./home/nvim.nix
     ./home/flatpak.nix
     ./home/kitty.nix
+    ./home/mpv.nix
     ./home/fish.nix
     ./home/pkgs.nix
     ./home/git.nix

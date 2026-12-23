@@ -51,7 +51,6 @@
     wf-recorder
     byedpi
     adwsteamgtk
-    unstable.mpv
     ripgrep
     nix-output-monitor
     nvd
