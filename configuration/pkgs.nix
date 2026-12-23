@@ -47,7 +47,6 @@
     wget
     byedpi
     adwsteamgtk
-    mpv
     ripgrep
     nix-output-monitor
     nvd
