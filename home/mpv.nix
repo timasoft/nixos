@@ -42,6 +42,7 @@
       autofit-larger = "90%x90%";
       ytdl-format = "bestvideo[height<=?1440]+bestaudio/best";
       tone-mapping = "spline";
+      demuxer-max-bytes = "5GiB";
     };
   };
 
