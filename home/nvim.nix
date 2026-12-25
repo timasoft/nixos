@@ -209,7 +209,10 @@ in
 
     plugins.gitsigns.enable = true;
     plugins.schemastore.enable = true;
-    plugins.neocord.enable = true;
+    plugins.neocord = {
+      enable = true;
+      settings.enable_line_number = 0;
+    };
     diagnostic.settings = {
       virtual_text = false;
       virtual_lines = false;
