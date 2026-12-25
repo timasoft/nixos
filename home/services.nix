@@ -1,4 +1,9 @@
-{ config, pkgs, ambiwayPkg, ... }:
+{
+  config,
+  pkgs,
+  ambiwayPkg,
+  ...
+}:
 
 {
   systemd.user.services = {
@@ -22,7 +27,10 @@
     ambiway = {
       Unit = {
         Description = "Ambiway Ambient Light";
-        After = [ "wf-recorder-cam.service" "graphical-session.target" ];
+        After = [
+          "wf-recorder-cam.service"
+          "graphical-session.target"
+        ];
         Requires = [ "wf-recorder-cam.service" ];
         PartOf = [ "graphical-session.target" ];
       };

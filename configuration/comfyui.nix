@@ -1,4 +1,10 @@
-{ config, lib, pkgs, comfyuiPackage, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  comfyuiPackage,
+  ...
+}:
 
 let
   nvmeMount = lib.optional (config.fileSystems ? "/mnt/nvme") "mnt-nvme.mount";

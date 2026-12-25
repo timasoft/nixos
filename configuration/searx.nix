@@ -30,18 +30,44 @@ in
       };
 
       search = {
-        formats = [ "html" "json" "rss" ];
+        formats = [
+          "html"
+          "json"
+          "rss"
+        ];
         autocomplete = "duckduckgo";
       };
 
       engines = [
-        { name = "bing"; categories = [ "general" ]; disabled = false; }
-        { name = "wikipedia"; categories = [ "general" ]; disabled = false; }
-        { name = "wikidata"; categories = [ "general" ]; disabled = false; }
-        { name = "duckduckgo"; categories = [ "general" ]; disabled = false; }
+        {
+          name = "bing";
+          categories = [ "general" ];
+          disabled = false;
+        }
+        {
+          name = "wikipedia";
+          categories = [ "general" ];
+          disabled = false;
+        }
+        {
+          name = "wikidata";
+          categories = [ "general" ];
+          disabled = false;
+        }
+        {
+          name = "duckduckgo";
+          categories = [ "general" ];
+          disabled = false;
+        }
 
-        { name = "brave"; disabled = true; }
-        { name = "startpage"; disabled = true; }
+        {
+          name = "brave";
+          disabled = true;
+        }
+        {
+          name = "startpage";
+          disabled = true;
+        }
       ];
     };
   };

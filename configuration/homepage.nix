@@ -2,7 +2,12 @@
   services.nginx.enable = true;
 
   services.nginx.virtualHosts."homepage.local" = {
-    listen = [ { addr = "0.0.0.0"; port = 80; } ];
+    listen = [
+      {
+        addr = "0.0.0.0";
+        port = 80;
+      }
+    ];
 
     locations."/".proxyPass = "http://127.0.0.1:8082";
   };

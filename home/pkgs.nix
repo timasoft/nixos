@@ -1,4 +1,10 @@
-{ config, pkgs, unstable, ambiwayPkg, ... }:
+{
+  config,
+  pkgs,
+  unstable,
+  ambiwayPkg,
+  ...
+}:
 
 {
   home.packages = with pkgs; [

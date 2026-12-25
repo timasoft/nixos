@@ -2,30 +2,36 @@
 # your system.  Help is available in the configuration.nix(5) man page
 # and in the NixOS manual (accessible by running ‘nixos-help’).
 
-{ config, lib, pkgs, unstable,  ... }:
+{
+  config,
+  lib,
+  pkgs,
+  unstable,
+  ...
+}:
 
 {
-  imports =
-    [ # Include the results of the hardware scan.
-      ./hardware-configuration.nix
-      ./configuration/fileSystems.nix
-      ./configuration/nvidia.nix
-      ./configuration/homepage.nix
-      ./configuration/searx.nix
-      ./configuration/pkgs.nix
-      ./configuration/v4l2loopback.nix
-      ./configuration/printing.nix
-      ./configuration/plymouth.nix
-      ./configuration/nh.nix
-      ./configuration/llama-server.nix
-      ./configuration/rustingstrata.nix
-      ./configuration/comfyui.nix
-      ./configuration/virtualization.nix
-      ./configuration/syncthing.nix
-      ./configuration/niri.nix
-      ./configuration/zapret.nix
-      ./configuration/vpn.nix
-    ];
+  imports = [
+    # Include the results of the hardware scan.
+    ./hardware-configuration.nix
+    ./configuration/fileSystems.nix
+    ./configuration/nvidia.nix
+    ./configuration/homepage.nix
+    ./configuration/searx.nix
+    ./configuration/pkgs.nix
+    ./configuration/v4l2loopback.nix
+    ./configuration/printing.nix
+    ./configuration/plymouth.nix
+    ./configuration/nh.nix
+    ./configuration/llama-server.nix
+    ./configuration/rustingstrata.nix
+    ./configuration/comfyui.nix
+    ./configuration/virtualization.nix
+    ./configuration/syncthing.nix
+    ./configuration/niri.nix
+    ./configuration/zapret.nix
+    ./configuration/vpn.nix
+  ];
 
   hardware.graphics = {
     enable = true;
@@ -37,7 +43,7 @@
     powerOnBoot = true;
     settings = {
       General = {
-	Experimental = true;
+        Experimental = true;
       };
     };
   };
@@ -93,8 +99,15 @@
   users.users.tima = {
     isNormalUser = true;
     description = "timofey";
-    extraGroups = [ "networkmanager" "wheel" "docker" "libvirtd" "kvm" "dialout" ];
-    packages = with pkgs; [];
+    extraGroups = [
+      "networkmanager"
+      "wheel"
+      "docker"
+      "libvirtd"
+      "kvm"
+      "dialout"
+    ];
+    packages = with pkgs; [ ];
     shell = "${pkgs.fish}/bin/fish";
   };
 
@@ -110,7 +123,7 @@
 
   environment.sessionVariables = {
     XDG_SESSION_TYPE = "wayland";
-    GDK_BACKEND     = "wayland";
+    GDK_BACKEND = "wayland";
     QT_QPA_PLATFORM = "wayland";
 
     FLAKE = "/home/tima/nixos";
@@ -181,9 +194,12 @@
     modelName = "Qwen4-35B-A3B-UD-IQ4_NL";
     calibrate = true;
     engineArgs = [
-      "--cache-ram" "8192"
-      "--prompt-cache" "/mnt/nvme/rustingstrata/stratapc/"
-      "--vram-margin" "1024"
+      "--cache-ram"
+      "8192"
+      "--prompt-cache"
+      "/mnt/nvme/rustingstrata/stratapc/"
+      "--vram-margin"
+      "1024"
     ];
   };
 
@@ -197,9 +213,15 @@
   '';
 
   nix.settings = {
-    experimental-features = [ "nix-command" "flakes" ];
+    experimental-features = [
+      "nix-command"
+      "flakes"
+    ];
 
-    trusted-users = [ "root" "tima" ];
+    trusted-users = [
+      "root"
+      "tima"
+    ];
 
     substituters = [
       "https://cache.nixos.org"

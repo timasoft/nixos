@@ -1,4 +1,9 @@
-{ config, pkgs, lib, ... }:
+{
+  config,
+  pkgs,
+  lib,
+  ...
+}:
 
 let
   s = import /home/tima/secrets/vpn.nix;
@@ -19,17 +24,27 @@ in
             detour = "proxy-out";
           }
         ];
-        rules = [{ action = "route"; server = "dns-remote"; }];
+        rules = [
+          {
+            action = "route";
+            server = "dns-remote";
+          }
+        ];
       };
 
-      inbounds = [{
-        type = "tun";
-        tag = "tun-in";
-        interface_name = "tun0";
-        address = [ "172.19.0.1/30" "fd00::1/126" ];
-        auto_route = true;
-        strict_route = true;
-      }];
+      inbounds = [
+        {
+          type = "tun";
+          tag = "tun-in";
+          interface_name = "tun0";
+          address = [
+            "172.19.0.1/30"
+            "fd00::1/126"
+          ];
+          auto_route = true;
+          strict_route = true;
+        }
+      ];
 
       outbounds = [
         {
@@ -48,16 +63,28 @@ in
               public_key = s.publicKey;
               short_id = s.shortId;
             };
-            utls = { enabled = true; fingerprint = "chrome"; };
+            utls = {
+              enabled = true;
+              fingerprint = "chrome";
+            };
           };
         }
-        { type = "direct"; tag = "direct-out"; }
+        {
+          type = "direct";
+          tag = "direct-out";
+        }
       ];
 
       route = {
         rules = [
-          { ip_cidr = [ "${s.vpsIp}/32" ]; outbound = "direct-out"; }
-          { ip_is_private = true; outbound = "direct-out"; }
+          {
+            ip_cidr = [ "${s.vpsIp}/32" ];
+            outbound = "direct-out";
+          }
+          {
+            ip_is_private = true;
+            outbound = "direct-out";
+          }
         ];
         final = "proxy-out";
         auto_detect_interface = true;
@@ -69,8 +96,14 @@ in
     {
       users = [ "tima" ];
       commands = [
-        { command = "${pkgs.systemd}/bin/systemctl start sing-box"; options = [ "NOPASSWD" ]; }
-        { command = "${pkgs.systemd}/bin/systemctl stop sing-box"; options = [ "NOPASSWD" ]; }
+        {
+          command = "${pkgs.systemd}/bin/systemctl start sing-box";
+          options = [ "NOPASSWD" ];
+        }
+        {
+          command = "${pkgs.systemd}/bin/systemctl stop sing-box";
+          options = [ "NOPASSWD" ];
+        }
       ];
     }
   ];
@@ -88,7 +121,7 @@ in
     '')
   ];
 
-  systemd.services.sing-box.wantedBy = lib.mkForce [];
+  systemd.services.sing-box.wantedBy = lib.mkForce [ ];
 
   networking.firewall.trustedInterfaces = [ "tun0" ];
   networking.nftables.enable = true;

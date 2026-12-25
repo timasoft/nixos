@@ -1,4 +1,9 @@
-{ pkgs, unstable, config, ... }:
+{
+  pkgs,
+  unstable,
+  config,
+  ...
+}:
 
 let
   inherit (config.lib.stylix.colors) withHashtag;
@@ -37,28 +42,32 @@ in
 {
   home.packages = [ unstable.luciole ];
 
-  xdg.configFile."luciole/config.toml".source = (pkgs.formats.toml { }).generate "luciole-config.toml" {
-    schema_version = 1;
-    browser = {
-      always_show_full_path = true;
-      always_show_status_bar = true;
-      always_show_tab_bar = false;
-      background_opacity = 0.85;
-      chooser_show_hidden = true;
-      chooser_show_preview = true;
-      chooser_start_folder = "last";
-      compact_menus = false;
-      disk_usage_limit = 0;
-      remember_folder_views = true;
-      show_hidden = true;
-      show_items_column = true;
-      show_new_folder_button = false;
-      show_permanent_deletion = true;
-    };
-  };
+  xdg.configFile."luciole/config.toml".source =
+    (pkgs.formats.toml { }).generate "luciole-config.toml"
+      {
+        schema_version = 1;
+        browser = {
+          always_show_full_path = true;
+          always_show_status_bar = true;
+          always_show_tab_bar = false;
+          background_opacity = 0.85;
+          chooser_show_hidden = true;
+          chooser_show_preview = true;
+          chooser_start_folder = "last";
+          compact_menus = false;
+          disk_usage_limit = 0;
+          remember_folder_views = true;
+          show_hidden = true;
+          show_items_column = true;
+          show_new_folder_button = false;
+          show_permanent_deletion = true;
+        };
+      };
 
-  xdg.configFile."luciole/colors.toml".source = (pkgs.formats.toml { }).generate "luciole-colors.toml" {
-    colors = palette;
-    dark = palette;
-  };
+  xdg.configFile."luciole/colors.toml".source =
+    (pkgs.formats.toml { }).generate "luciole-colors.toml"
+      {
+        colors = palette;
+        dark = palette;
+      };
 }

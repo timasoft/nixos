@@ -26,111 +26,115 @@
     rustingstrata.flake = false;
   };
 
-  outputs = {
-    self,
-    nixpkgs,
-    nixpkgs-unstable,
-    home-manager,
-    nixvim,
-    stylix,
-    dw-proton,
-    nix-index-database,
-    llama-cpp,
-    comfy,
-    ambiway,
-    cava-bg,
-    zapret-rust,
-    vinsa-tablet,
-    rustingstrata,
-    ...
-  }:
-  let
-    system = "x86_64-linux";
-    pkgs = import nixpkgs {
-      inherit system;
-      config.allowUnfree = true;
-      overlays = [ pipx-fix-overlay ];
-    };
-    pipx-fix-overlay = final: prev: {
-      pipx = prev.pipx.overridePythonAttrs (old: {
-        doCheck = false;
-      });
-    };
-    llama-cpp-fix-overlay = final: prev: {
-      llamaPackages = prev.llamaPackages // {
-        llama-cpp = prev.llamaPackages.llama-cpp.overrideAttrs (drv: {
-          cmakeFlags = drv.cmakeFlags ++ [ "-DCMAKE_CUDA_FLAGS=-I${prev.cudaPackages.cuda_nvml_dev.include}/include" ];
-          webui = drv.webui.overrideAttrs (webui: {
-            postPatch = ''
-              substituteInPlace scripts/brand-favicons.ts --replace-fail \
-                "copyFileSync(require.resolve(specifier), resolve(outDir, fileName));" \
-                "copyFileSync(require.resolve(specifier), resolve(outDir, fileName)); require('node:fs').chmodSync(resolve(outDir, fileName), 0o644);"
-            '';
-          });
+  outputs =
+    {
+      self,
+      nixpkgs,
+      nixpkgs-unstable,
+      home-manager,
+      nixvim,
+      stylix,
+      dw-proton,
+      nix-index-database,
+      llama-cpp,
+      comfy,
+      ambiway,
+      cava-bg,
+      zapret-rust,
+      vinsa-tablet,
+      rustingstrata,
+      ...
+    }:
+    let
+      system = "x86_64-linux";
+      pkgs = import nixpkgs {
+        inherit system;
+        config.allowUnfree = true;
+        overlays = [ pipx-fix-overlay ];
+      };
+      pipx-fix-overlay = final: prev: {
+        pipx = prev.pipx.overridePythonAttrs (old: {
+          doCheck = false;
         });
       };
-    };
-    unstablePkgs = import nixpkgs-unstable {
-      inherit system;
-      config.allowUnfree = true;
-      config.cudaSupport = true;
-      config.cudaCapabilities = [ "7.5" ];
-      overlays = [
-        llama-cpp.overlays.default
-        llama-cpp-fix-overlay
-      ];
-    };
-    ambiwayPkg = ambiway.packages.${system}.default;
-    comfyuiPackage = comfy.packages.${system}.comfyui-nvidia;
-    rustingstrataPkg = unstablePkgs.callPackage ./pkgs/rustingstrata.nix {
-      rustingstrataSrc = rustingstrata;
-      cudaPkg = unstablePkgs.cudaPackages;
-    };
-  in {
-    packages."${system}" = {
-      rustingstrata = rustingstrataPkg;
-    };
+      llama-cpp-fix-overlay = final: prev: {
+        llamaPackages = prev.llamaPackages // {
+          llama-cpp = prev.llamaPackages.llama-cpp.overrideAttrs (drv: {
+            cmakeFlags = drv.cmakeFlags ++ [
+              "-DCMAKE_CUDA_FLAGS=-I${prev.cudaPackages.cuda_nvml_dev.include}/include"
+            ];
+            webui = drv.webui.overrideAttrs (webui: {
+              postPatch = ''
+                substituteInPlace scripts/brand-favicons.ts --replace-fail \
+                  "copyFileSync(require.resolve(specifier), resolve(outDir, fileName));" \
+                  "copyFileSync(require.resolve(specifier), resolve(outDir, fileName)); require('node:fs').chmodSync(resolve(outDir, fileName), 0o644);"
+              '';
+            });
+          });
+        };
+      };
+      unstablePkgs = import nixpkgs-unstable {
+        inherit system;
+        config.allowUnfree = true;
+        config.cudaSupport = true;
+        config.cudaCapabilities = [ "7.5" ];
+        overlays = [
+          llama-cpp.overlays.default
+          llama-cpp-fix-overlay
+        ];
+      };
+      ambiwayPkg = ambiway.packages.${system}.default;
+      comfyuiPackage = comfy.packages.${system}.comfyui-nvidia;
+      rustingstrataPkg = unstablePkgs.callPackage ./pkgs/rustingstrata.nix {
+        rustingstrataSrc = rustingstrata;
+        cudaPkg = unstablePkgs.cudaPackages;
+      };
+    in
+    {
+      packages."${system}" = {
+        rustingstrata = rustingstrataPkg;
+      };
 
-    nixosConfigurations.timofey = nixpkgs.lib.nixosSystem {
-      inherit system;
-      modules = [
-        ./configuration.nix
-        nix-index-database.nixosModules.default
-        { programs.nix-index-database.comma.enable = true; }
-        home-manager.nixosModules.home-manager
-        {
-          home-manager.useGlobalPkgs = true;
-          home-manager.useUserPackages = true;
-        }
-        {
-          programs.steam.extraCompatPackages = [
-            dw-proton.packages.${pkgs.stdenv.hostPlatform.system}.dw-proton
-          ];
-        }
-        comfy.nixosModules.comfyui
-        zapret-rust.nixosModules.zapret-rust
-        vinsa-tablet.nixosModules.vinsa-tablet
-      ];
-      specialArgs = {
-        inherit comfyuiPackage rustingstrataPkg;
-        unstable = unstablePkgs;
-        stable = pkgs;
+      nixosConfigurations.timofey = nixpkgs.lib.nixosSystem {
+        inherit system;
+        modules = [
+          ./configuration.nix
+          nix-index-database.nixosModules.default
+          { programs.nix-index-database.comma.enable = true; }
+          home-manager.nixosModules.home-manager
+          {
+            home-manager.useGlobalPkgs = true;
+            home-manager.useUserPackages = true;
+          }
+          {
+            programs.steam.extraCompatPackages = [
+              dw-proton.packages.${pkgs.stdenv.hostPlatform.system}.dw-proton
+            ];
+          }
+          comfy.nixosModules.comfyui
+          zapret-rust.nixosModules.zapret-rust
+          vinsa-tablet.nixosModules.vinsa-tablet
+        ];
+        specialArgs = {
+          inherit comfyuiPackage rustingstrataPkg;
+          unstable = unstablePkgs;
+          stable = pkgs;
+        };
+      };
+
+      homeConfigurations.tima = home-manager.lib.homeManagerConfiguration {
+        inherit pkgs;
+        extraSpecialArgs = {
+          inherit ambiwayPkg;
+          inherit nixvim;
+          unstable = unstablePkgs;
+        };
+        modules = [
+          nixvim.homeModules.nixvim
+          stylix.homeModules.stylix
+          cava-bg.homeManagerModules.cava-bg
+          ./home.nix
+        ];
       };
     };
-
-    homeConfigurations.tima = home-manager.lib.homeManagerConfiguration {
-      inherit pkgs;
-      extraSpecialArgs = {
-        inherit ambiwayPkg;
-        inherit nixvim;
-        unstable = unstablePkgs;
-      };
-      modules = [
-        nixvim.homeModules.nixvim
-        stylix.homeModules.stylix
-        cava-bg.homeManagerModules.cava-bg
-        ./home.nix
-      ];
-    };
-  };
 }
