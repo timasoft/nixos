@@ -15,6 +15,7 @@
     nvtopPackages.nvidia
     libreoffice
     git-lfs
+    nixfmt
     gimp
     loupe
     # kdePackages.kdenlive
