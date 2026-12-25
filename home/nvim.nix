@@ -1,4 +1,10 @@
-{ config, pkgs, lib, nixvim, ... }:
+{
+  config,
+  pkgs,
+  lib,
+  nixvim,
+  ...
+}:
 
 let
   nixvim-pkgs = nixvim.inputs.nixpkgs.legacyPackages.${pkgs.system};
@@ -35,6 +41,9 @@ in
         toml
         markdown
         bash
+        c
+        cpp
+        fish
         nix
         lua
         wgsl
@@ -42,8 +51,6 @@ in
     };
 
     extraPackages = with nixvim-pkgs; [
-      nodejs
-      yarn
       python3
       ripgrep
     ];
@@ -59,32 +66,195 @@ in
       dressing-nvim
       nvim-colorizer-lua
       crates-nvim
-      rust-vim
-      coc-nvim
-      coc-git
-      coc-css
-      coc-json
-      coc-html
-      coc-pyright
-      coc-rust-analyzer
-      coc-clangd
-      # coc-tsserver
-      coc-yaml
-      coc-toml
       minimap-vim
       llama-vim
       indent-blankline-nvim
     ];
 
+    plugins.lspconfig.enable = true;
+
+    lsp = {
+      inlayHints.enable = true;
+
+      servers = {
+        "*".config.capabilities.__raw = "require('blink-cmp').get_lsp_capabilities()";
+
+        basedpyright.enable = true;
+        clangd.enable = true;
+        cssls.enable = true;
+        fish_lsp.enable = true;
+        html.enable = true;
+        jsonls.enable = true;
+        lua_ls = {
+          enable = true;
+          config.settings.Lua = {
+            diagnostics.globals = [ "vim" ];
+            telemetry.enable = false;
+            workspace.checkThirdParty = false;
+          };
+        };
+        nixd = {
+          enable = true;
+          config.settings.nixd = {
+            nixpkgs.expr = "import (builtins.getFlake \"/home/tima/nixos\").inputs.nixpkgs { }";
+            formatting.command = [ "nixfmt" ];
+            options = {
+              nixos.expr = "(builtins.getFlake \"/home/tima/nixos\").nixosConfigurations.timofey.options";
+              home-manager.expr = "(builtins.getFlake \"/home/tima/nixos\").homeConfigurations.tima.options";
+            };
+          };
+        };
+        taplo.enable = true;
+        ts_ls.enable = true;
+        yamlls.enable = true;
+      };
+
+      keymaps = [
+        {
+          mode = "n";
+          key = "gd";
+          lspBufAction = "definition";
+          options.desc = "LSP: go to definition";
+        }
+        {
+          mode = "n";
+          key = "gD";
+          lspBufAction = "declaration";
+          options.desc = "LSP: go to declaration";
+        }
+        {
+          mode = "n";
+          key = "K";
+          lspBufAction = "hover";
+          options.desc = "LSP: hover";
+        }
+        {
+          mode = "n";
+          key = "<leader>ca";
+          lspBufAction = "code_action";
+          options.desc = "LSP: code action";
+        }
+        {
+          mode = "n";
+          key = "<leader>rn";
+          lspBufAction = "rename";
+          options.desc = "LSP: rename";
+        }
+      ];
+    };
+
+    plugins.blink-cmp = {
+      enable = true;
+      setupLspCapabilities = false;
+      settings = {
+        keymap = {
+          preset = "super-tab";
+          "<Tab>" = [
+            "select_next"
+            "snippet_forward"
+            "fallback"
+          ];
+          "<S-Tab>" = [
+            "select_prev"
+            "snippet_backward"
+            {
+              __raw = ''
+                function(cmp)
+                  if not cmp.is_menu_visible() then
+                    return vim.api.nvim_replace_termcodes("<C-h>", true, false, true)
+                  end
+                end
+              '';
+            }
+          ];
+          "<CR>" = [
+            "accept"
+            "fallback"
+          ];
+          "<kEnter>" = [
+            "accept"
+            "fallback"
+          ];
+        };
+        completion.documentation.auto_show = true;
+        signature.enabled = true;
+      };
+    };
+
+    plugins.rustaceanvim = {
+      enable = true;
+      settings.server.default_settings.rust-analyzer = {
+        check.command = "clippy";
+      };
+    };
+
+    plugins.conform-nvim = {
+      enable = true;
+      autoInstall.enable = true;
+      settings = {
+        notify_no_formatters = false;
+        formatters_by_ft = {
+          fish = [ "fish_indent" ];
+          lua = [ "stylua" ];
+          nix = [ "nixfmt" ];
+          python = [ "ruff_format" ];
+          rust = [ "rustfmt" ];
+          toml = [ "taplo" ];
+        };
+        format_on_save = {
+          timeout_ms = 500;
+          lsp_format = "fallback";
+        };
+      };
+    };
+
+    plugins.gitsigns.enable = true;
+    plugins.schemastore.enable = true;
+    plugins.neocord.enable = true;
+    diagnostic.settings = {
+      virtual_text = false;
+      virtual_lines = false;
+    };
+
+    plugins.fidget = {
+      enable = true;
+      settings.notification.window = {
+        x_padding = 12;
+        winblend = 0;
+        normal_hl = "NormalFloat";
+        border = "rounded";
+      };
+    };
+    plugins.trouble.enable = true;
+    plugins.which-key.enable = true;
+
+    extraConfigLuaPre = ''
+      do
+        local apply = require('blink.cmp.keymap.apply')
+        local set = apply.set
+        apply.set = function(mode, key, callback, desc)
+          if mode ~= 'i' and mode ~= 's' then
+            return set(mode, key, callback, desc)
+          end
+          vim.api.nvim_set_keymap(mode, key, "", {
+            callback = callback,
+            expr = true,
+            silent = true,
+            noremap = true,
+            replace_keycodes = false,
+            desc = desc or 'blink.cmp',
+          })
+        end
+      end
+    '';
+
     extraConfigLua = ''
       vim.g.neovide_opacity = 0.95
       vim.g.neovide_normal_opacity = 0.95
       vim.g.neovide_scroll_animation_length = 0.1
-      vim.g.coc_global_extensions = { 'coc-discord-rpc' }
       vim.g.minimap_git_colors = 1
       vim.g.minimap_highlight_search = 1
       vim.g.minimap_auto_start = 1
-      vim.g.rustfmt_autosave = 1
       vim.o.guifont = "Monocraft:h10"
 
       vim.opt.termguicolors = true
@@ -95,6 +265,13 @@ in
       vim.o.expandtab = true
       vim.o.tabstop = 4
       vim.g.mapleader = ';'
+      vim.keymap.set('n', '<kEnter>', '<CR>', { remap = true, desc = 'Enter (keypad) as Enter' })
+      vim.o.updatetime = 500
+      vim.api.nvim_create_autocmd('CursorHold', {
+        callback = function()
+          vim.diagnostic.open_float(nil, { focus = false, scope = 'cursor', border = 'rounded' })
+        end,
+      })
 
       pcall(function() require('mini.starter').setup() end)
       pcall(function() require('mini.cursorword').setup() end)
@@ -179,12 +356,6 @@ in
 
       pcall(function() require("barbecue.ui").toggle(true) end)
 
-      vim.api.nvim_set_keymap('i', '<Tab>', 'pumvisible() ? coc#pum#next(1) : "<Tab>"', { noremap = true, expr = true })
-      vim.api.nvim_set_keymap('i', '<S-Tab>', 'pumvisible() ? coc#pum#prev(1) : "<C-h>"', { noremap = true, expr = true })
-      vim.api.nvim_set_keymap('i', '<CR>', 'coc#pum#visible() ? coc#pum#confirm() : "\\<CR>"', { noremap = true, silent = true, expr = true })
-      vim.api.nvim_set_keymap('i', '<kEnter>', 'coc#pum#visible() ? coc#pum#confirm() : "\\<kEnter>"', { noremap = true, silent = true, expr = true })
-
-      vim.keymap.set('n', 'gd', '<Plug>(coc-definition)', { noremap = true, silent = true })
       vim.keymap.set('n', '<leader>m', ':MinimapToggle<CR>', { noremap = true, silent = true })
       vim.cmd('highlight Normal guibg=#050010')
       vim.cmd('tnoremap <Esc> <C-\\><C-n>')
@@ -212,15 +383,4 @@ in
       end, { desc = "Open two scratch buffers for diffing" })
     '';
   };
-  home.file.".config/nvim/coc-settings.json".text = ''
-    {
-      "rust-analyzer.check.overrideCommand": [
-      "cargo",
-      "clippy",
-      "--workspace",
-      "--message-format=json",
-      "--all-targets"
-      ]
-    }
-  '';
 }
