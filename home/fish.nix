@@ -3,10 +3,6 @@
     enable = true;
     shellInit = ''
       set -g fish_greeting ""
-      if status is-interactive
-        pfetch
-      end
-      zoxide init fish | source
 
       function y
           set tmp (mktemp -t "yazi-cwd.XXXXXX")
@@ -16,6 +12,10 @@
           end
           rm -f -- "$tmp"
       end
+    '';
+    interactiveShellInit = ''
+      pfetch
+      zoxide init fish | source
     '';
     loginShellInit = ''
       if not contains $HOME/.local/bin $fish_user_paths
