@@ -197,6 +197,7 @@ in
         (allow "cargo tree *")
         (allow "cargo metadata *")
         (allow "rustc *")
+        (allow "cargo --version")
 
         # Nix
         (allow "nix eval *")
