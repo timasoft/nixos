@@ -1,4 +1,4 @@
-{ config, unstable, ... }:
+{ unstable, ... }:
 
 let
   cfg = ./noctalia;
@@ -194,7 +194,7 @@ in
                 base:
                 let
                   # Remove 'id' before scaling, as it's not a spatial attribute
-                  spatial = builtins.removeAttrs base [ "id" ];
+                  spatial = removeAttrs base [ "id" ];
                   scaled = scaleWidget scale spatial;
 
                   finalName = "lockscreen-${base.id}@${outputName}";

@@ -1,5 +1,3 @@
-{ config, unstable, ... }:
-
 {
   programs.fish = {
     enable = true;

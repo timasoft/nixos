@@ -230,9 +230,9 @@ in
 
       conflicts = [ "strata.service" ];
       unitConfig.RequiresMountsFor = [
-        (builtins.dirOf cfg.model)
+        (dirOf cfg.model)
       ]
-      ++ lib.optional (cfg.mtpModel != "") (builtins.dirOf cfg.mtpModel);
+      ++ lib.optional (cfg.mtpModel != "") (dirOf cfg.mtpModel);
 
       # Same reason as the server: the engine asks the driver for the card's compute capability
       # and the unit's default PATH has no driver tools.

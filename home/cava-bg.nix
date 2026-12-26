@@ -1,11 +1,4 @@
 {
-  config,
-  pkgs,
-  lib,
-  ...
-}:
-
-{
   systemd.user.services."cava-bg" = {
     Unit = {
       After = [ "swaybg.service" ];

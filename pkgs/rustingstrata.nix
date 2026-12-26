@@ -13,7 +13,7 @@
 
 rustPlatform.buildRustPackage {
   pname = "rustingstrata";
-  version = (builtins.fromTOML (builtins.readFile "${rustingstrataSrc}/Cargo.toml")).package.version;
+  version = (fromTOML (builtins.readFile "${rustingstrataSrc}/Cargo.toml")).package.version;
 
   src = rustingstrataSrc;
 

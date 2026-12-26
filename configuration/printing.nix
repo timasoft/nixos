@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ pkgs, ... }:
 
 let
   asciiFilter = pkgs.writeShellScriptBin "rastertokpsl-ascii" ''

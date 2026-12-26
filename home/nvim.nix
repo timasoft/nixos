@@ -1,13 +1,11 @@
 {
-  config,
   pkgs,
-  lib,
   nixvim,
   ...
 }:
 
 let
-  nixvim-pkgs = nixvim.inputs.nixpkgs.legacyPackages.${pkgs.system};
+  nixvim-pkgs = nixvim.inputs.nixpkgs.legacyPackages.${pkgs.stdenv.hostPlatform.system};
 in
 {
   programs.nixvim = {

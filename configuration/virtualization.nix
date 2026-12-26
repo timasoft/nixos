@@ -1,13 +1,5 @@
-{
-  config,
-  lib,
-  pkgs,
-  ...
-}:
+{ pkgs, ... }:
 
-let
-  vgName = "vm-pool";
-in
 {
   virtualisation.libvirtd = {
     enable = true;
