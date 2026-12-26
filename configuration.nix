@@ -107,6 +107,7 @@
     ];
     packages = [ ];
     shell = "${pkgs.fish}/bin/fish";
+    linger = true;
   };
 
   systemd.tmpfiles.rules = [
