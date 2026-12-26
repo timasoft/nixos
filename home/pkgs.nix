@@ -1,4 +1,9 @@
-{ config, pkgs, unstable, ... }:
+{
+  config,
+  pkgs,
+  unstable,
+  ...
+}:
 
 {
   home.packages = with pkgs; [
@@ -23,4 +28,3 @@
 
   programs.obs-studio.enable = true;
 }
-

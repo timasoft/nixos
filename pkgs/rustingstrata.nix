@@ -1,13 +1,14 @@
-{ lib
-, stdenv
-, rustPlatform
-, pkg-config
-, makeWrapper
-, autoAddDriverRunpath
-, oniguruma
-, vulkan-loader
-, cudaPkg
-, rustingstrataSrc
+{
+  lib,
+  stdenv,
+  rustPlatform,
+  pkg-config,
+  makeWrapper,
+  autoAddDriverRunpath,
+  oniguruma,
+  vulkan-loader,
+  cudaPkg,
+  rustingstrataSrc,
 }:
 
 rustPlatform.buildRustPackage {
@@ -38,11 +39,13 @@ rustPlatform.buildRustPackage {
   # The wrapper adds common driver locations so the binary can find them.
   postFixup = ''
     wrapProgram $out/bin/rustingstrata \
-      --prefix LD_LIBRARY_PATH : /run/opengl-driver/lib:${lib.makeLibraryPath [
-        vulkan-loader
-        stdenv.cc.cc.lib
-        cudaPkg.cuda_nvrtc
-      ]}
+      --prefix LD_LIBRARY_PATH : /run/opengl-driver/lib:${
+        lib.makeLibraryPath [
+          vulkan-loader
+          stdenv.cc.cc.lib
+          cudaPkg.cuda_nvrtc
+        ]
+      }
   '';
 
   meta = {
@@ -54,6 +57,9 @@ rustPlatform.buildRustPackage {
       redistributable = true;
     };
     mainProgram = "rustingstrata";
-    platforms = [ "x86_64-linux" "aarch64-linux" ];
+    platforms = [
+      "x86_64-linux"
+      "aarch64-linux"
+    ];
   };
 }

@@ -36,7 +36,11 @@ in
           margin_ends = 0;
           position = "bottom";
           radius = 0;
-          start = [ "workspaces" "active_window" "media" ];
+          start = [
+            "workspaces"
+            "active_window"
+            "media"
+          ];
           thickness = 24;
           widget_spacing = 12;
         };
@@ -95,98 +99,113 @@ in
           major_interval = 4;
           visible = true;
         };
-        widget = let
-          # Outputs and their scale factors relative to the 640x360 universal grid
-          outputs = {
-            "eDP-1" = 3.0;    # 1920x1080
-          };
+        widget =
+          let
+            # Outputs and their scale factors relative to the 640x360 universal grid
+            outputs = {
+              "eDP-1" = 3.0; # 1920x1080
+            };
 
-          # Base widgets defined on the 640x360 grid
-          baseWidgets = [
-            {
-              id = "login-box";
-              type = "login_box";
-              box_height = 52.0;
-              box_width = 240.0;
-              cx = 320.0;
-              cy = 180.0;
-              settings = {
-                background_color = "surface_container";
-                background_opacity = 0.0;
-                background_radius = 12.0;
-                center_password_text = true;
-                input_opacity = 0.7;
-                input_radius = 10.0;
-                layout = "regular";
-                show_caps_lock = true;
-                show_keyboard_layout = false;
-                show_login_button = false;
-                show_session_buttons = false;
-              };
-            }
-            {
-              id = "clock-time";
-              type = "clock";
-              box_height = 24.0;
-              box_width = 92.0;
-              cx = 320.0;
-              cy = 120.0;
-              settings = {
-                background_opacity = 0.0;
-                background_padding = 0;
-                background_radius = 0;
-                format = "{:%T}";
-              };
-            }
-            {
-              id = "clock-date";
-              type = "clock";
-              box_height = 24.0;
-              box_width = 109.0;
-              cx = 320.0;
-              cy = 140.0;
-              settings = {
-                background_opacity = 0.0;
-                background_padding = 0;
-                background_radius = 0;
-                format = "{:%A %d %B}";
-              };
-            }
-          ];
-
-          # Helper to scale spatial attributes (cx, cy, width, height)
-          scaleWidget = scale: widget:
-            let
-              scaleAttr = name: value:
-                if builtins.elem name [ "box_height" "box_width" "cx" "cy" ]
-                then value * scale
-                else value;
-            in builtins.mapAttrs scaleAttr widget;
-
-          # Generate final widgets for all outputs
-          mkWidgets = builtins.concatMap (outputName:
-            let
-              scale = outputs.${outputName};
-            in
-            map (base:
-              let
-                # Remove 'id' before scaling, as it's not a spatial attribute
-                spatial = builtins.removeAttrs base [ "id" ];
-                scaled = scaleWidget scale spatial;
-
-                finalName = "lockscreen-${base.id}@${outputName}";
-              in
+            # Base widgets defined on the 640x360 grid
+            baseWidgets = [
               {
-                name = finalName;
-                value = scaled // {
-                  output = outputName;
-                  rotation = 0.0;
+                id = "login-box";
+                type = "login_box";
+                box_height = 52.0;
+                box_width = 240.0;
+                cx = 320.0;
+                cy = 180.0;
+                settings = {
+                  background_color = "surface_container";
+                  background_opacity = 0.0;
+                  background_radius = 12.0;
+                  center_password_text = true;
+                  input_opacity = 0.7;
+                  input_radius = 10.0;
+                  layout = "regular";
+                  show_caps_lock = true;
+                  show_keyboard_layout = false;
+                  show_login_button = false;
+                  show_session_buttons = false;
                 };
               }
-            ) baseWidgets
-          ) (builtins.attrNames outputs);
+              {
+                id = "clock-time";
+                type = "clock";
+                box_height = 24.0;
+                box_width = 92.0;
+                cx = 320.0;
+                cy = 120.0;
+                settings = {
+                  background_opacity = 0.0;
+                  background_padding = 0;
+                  background_radius = 0;
+                  format = "{:%T}";
+                };
+              }
+              {
+                id = "clock-date";
+                type = "clock";
+                box_height = 24.0;
+                box_width = 109.0;
+                cx = 320.0;
+                cy = 140.0;
+                settings = {
+                  background_opacity = 0.0;
+                  background_padding = 0;
+                  background_radius = 0;
+                  format = "{:%A %d %B}";
+                };
+              }
+            ];
 
-        in builtins.listToAttrs mkWidgets;
+            # Helper to scale spatial attributes (cx, cy, width, height)
+            scaleWidget =
+              scale: widget:
+              let
+                scaleAttr =
+                  name: value:
+                  if
+                    builtins.elem name [
+                      "box_height"
+                      "box_width"
+                      "cx"
+                      "cy"
+                    ]
+                  then
+                    value * scale
+                  else
+                    value;
+              in
+              builtins.mapAttrs scaleAttr widget;
+
+            # Generate final widgets for all outputs
+            mkWidgets = builtins.concatMap (
+              outputName:
+              let
+                scale = outputs.${outputName};
+              in
+              map (
+                base:
+                let
+                  # Remove 'id' before scaling, as it's not a spatial attribute
+                  spatial = builtins.removeAttrs base [ "id" ];
+                  scaled = scaleWidget scale spatial;
+
+                  finalName = "lockscreen-${base.id}@${outputName}";
+                in
+                {
+                  name = finalName;
+                  value = scaled // {
+                    output = outputName;
+                    rotation = 0.0;
+                  };
+                }
+              ) baseWidgets
+            ) (builtins.attrNames outputs);
+
+          in
+          builtins.listToAttrs mkWidgets;
       };
 
       notification = {
@@ -222,7 +241,12 @@ in
         };
         launcher = {
           category_icons_only = true;
-          pinned = [ "firefox" "discord" "org.prismlauncher.PrismLauncher" "steam" ];
+          pinned = [
+            "firefox"
+            "discord"
+            "org.prismlauncher.PrismLauncher"
+            "steam"
+          ];
           layout = "simple";
 
         };

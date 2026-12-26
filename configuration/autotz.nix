@@ -19,12 +19,14 @@
     };
   };
 
-  networking.networkmanager.dispatcherScripts = [{
-    type = "basic";
-    source = pkgs.writeShellScript "autotz-dispatch" ''
-      if [ "$2" = "up" ]; then
-        ${pkgs.systemd}/bin/systemctl start autotz.service
-      fi
-    '';
-  }];
+  networking.networkmanager.dispatcherScripts = [
+    {
+      type = "basic";
+      source = pkgs.writeShellScript "autotz-dispatch" ''
+        if [ "$2" = "up" ]; then
+          ${pkgs.systemd}/bin/systemctl start autotz.service
+        fi
+      '';
+    }
+  ];
 }

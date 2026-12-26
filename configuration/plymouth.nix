@@ -18,4 +18,3 @@
     loader.timeout = 0;
   };
 }
-

@@ -1,29 +1,74 @@
-{ config, pkgs, unstable, ... }:
+{
+  config,
+  pkgs,
+  unstable,
+  ...
+}:
 
 let
   s = import /home/tima/secrets/opencode.nix;
 
   # Helpers: build a full shell permission rule from just the resource pattern.
-  allow = resource: { action = "shell"; resource = resource; effect = "allow"; };
-  deny = resource: { action = "shell"; resource = resource; effect = "deny"; };
+  allow = resource: {
+    action = "shell";
+    resource = resource;
+    effect = "allow";
+  };
+  deny = resource: {
+    action = "shell";
+    resource = resource;
+    effect = "deny";
+  };
 
   gitMutating = [
-    "add" "am" "apply" "checkout" "cherry-pick" "clean" "commit" "config"
-    "filter-branch" "filter-repo" "gc" "maintenance" "merge" "mv" "pack-refs"
-    "prune" "pull" "push" "rebase" "repack" "replace" "reset" "restore"
-    "revert" "rm" "switch" "symbolic-ref" "update-ref"
+    "add"
+    "am"
+    "apply"
+    "checkout"
+    "cherry-pick"
+    "clean"
+    "commit"
+    "config"
+    "filter-branch"
+    "filter-repo"
+    "gc"
+    "maintenance"
+    "merge"
+    "mv"
+    "pack-refs"
+    "prune"
+    "pull"
+    "push"
+    "rebase"
+    "repack"
+    "replace"
+    "reset"
+    "restore"
+    "revert"
+    "rm"
+    "switch"
+    "symbolic-ref"
+    "update-ref"
   ];
 
   # Prefixes that can precede a subcommand and slip past `git <subcommand>`-
   # anchored rules. "" is the bare form; "-C *" covers `git -C <path>`.
   gitPrefixes = [
-    "" "-C *" "--no-pager" "-c *" "--git-dir=*" "--work-tree=*"
-    "--bare" "-p" "--paginate" "--namespace=*"
+    ""
+    "-C *"
+    "--no-pager"
+    "-c *"
+    "--git-dir=*"
+    "--work-tree=*"
+    "--bare"
+    "-p"
+    "--paginate"
+    "--namespace=*"
   ];
   # One deny rule per (prefix, subcommand) pair, e.g. "git -C * commit *".
-  gitMutationDenies = builtins.concatMap (prefix:
-    map (cmd: deny "git ${if prefix == "" then "" else prefix + " "}${cmd} *")
-      gitMutating) gitPrefixes;
+  gitMutationDenies = builtins.concatMap (
+    prefix: map (cmd: deny "git ${if prefix == "" then "" else prefix + " "}${cmd} *") gitMutating
+  ) gitPrefixes;
 in
 {
   programs.opencode = {
@@ -34,8 +79,16 @@ in
       model = "rustingstrata/qwen4-35b-a3b";
 
       permissions = [
-        { action = "*"; resource = "*"; effect = "allow"; }
-        { action = "shell"; resource = "*"; effect = "ask"; }
+        {
+          action = "*";
+          resource = "*";
+          effect = "allow";
+        }
+        {
+          action = "shell";
+          resource = "*";
+          effect = "ask";
+        }
 
         # File search and navigation
         (allow "fd *")
@@ -167,7 +220,11 @@ in
         (allow "ip addr")
         (allow "ip route show")
 
-        { action = "external_directory"; resource = "*"; effect = "ask"; }
+        {
+          action = "external_directory";
+          resource = "*";
+          effect = "ask";
+        }
 
         # Deny: system mutation / destructive
         (deny "find *")
@@ -353,12 +410,19 @@ in
               name = "Qwen4-35B-A3B (local)";
               capabilities = {
                 tools = true;
-                input = [ "text" "image" ];
+                input = [
+                  "text"
+                  "image"
+                ];
                 output = [ "text" ];
                 reasoning = {
                   supported = true;
                   toggle = true;
-                  effort = [ "low" "high" "xhigh" ];
+                  effort = [
+                    "low"
+                    "high"
+                    "xhigh"
+                  ];
                 };
               };
               limit = {
