@@ -1,13 +1,11 @@
 {
-  config,
   pkgs,
-  lib,
   nixvim,
   ...
 }:
 
 let
-  nixvim-pkgs = nixvim.inputs.nixpkgs.legacyPackages.${pkgs.system};
+  nixvim-pkgs = nixvim.inputs.nixpkgs.legacyPackages.${pkgs.stdenv.hostPlatform.system};
 in
 {
   programs.nixvim = {
@@ -145,7 +143,7 @@ in
             nixpkgs.expr = "import (builtins.getFlake \"/home/tima/nixos\").inputs.nixpkgs { }";
             formatting.command = [ "nixfmt" ];
             options = {
-              nixos.expr = "(builtins.getFlake \"/home/tima/nixos\").nixosConfigurations.timofey.options";
+              nixos.expr = "(builtins.getFlake \"/home/tima/nixos\").nixosConfigurations.timabook.options";
               home-manager.expr = "(builtins.getFlake \"/home/tima/nixos\").homeConfigurations.tima.options";
             };
           };

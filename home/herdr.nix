@@ -1,4 +1,4 @@
-{ config, unstable, ... }:
+{ unstable, ... }:
 
 {
   home.packages = [ unstable.herdr ];
