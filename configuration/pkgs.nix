@@ -39,8 +39,6 @@
     unstable.fetch
     pfetch
     gsimplecal
-    cliphist
-    wl-clipboard
     home-manager
     nftables
     neovim
@@ -48,7 +46,6 @@
     fishPlugins.tide
     # hyprsysteminfo
     gpu-screen-recorder-gtk
-    libqalculate
     wget
     byedpi
     adwsteamgtk

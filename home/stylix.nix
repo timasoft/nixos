@@ -48,7 +48,6 @@
       waybar.enable = false;
       swaync.enable = false;
       hyprlock.enable = false;
-      wofi.enable = false;
       noctalia.enable = false;
       opencode.enable = false;
       kitty.variant256Colors = true;

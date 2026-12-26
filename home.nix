@@ -22,7 +22,6 @@
     ./home/noctalia.nix
     ./home/luciole.nix
     ./home/niri.nix
-    ./home/wofi.nix
     ./home/cava-bg.nix
     ./home/services.nix
     ./home/delta.nix
