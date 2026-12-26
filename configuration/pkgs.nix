@@ -12,9 +12,7 @@
   # List packages installed in system profile. To search, run:
   # $ nix search wget
   environment.systemPackages = with pkgs; [
-    # unstable.hyprland
     swaybg
-    # hyprshot
     zoxide
     vulkan-tools
     ly
@@ -28,7 +26,6 @@
     tokei
     git
     upower
-    swaynotificationcenter
     kitty
     mc
     fzf
@@ -40,14 +37,11 @@
     fastfetch
     unstable.fetch
     pfetch
-    gsimplecal
     home-manager
     nftables
     neovim
     flatpak
     unstable.fishPlugins.tide
-    # hyprland-qt-support
-    # hyprsysteminfo
     gpu-screen-recorder-gtk
     wget
     wf-recorder
@@ -56,7 +50,6 @@
     ripgrep
     nix-output-monitor
     nvd
-    # unstable.hyprviz
     unstable.niri
     xwayland-satellite
     cava
@@ -73,8 +66,6 @@
     monocraft
     nerd-fonts.symbols-only
   ];
-
-  # programs.hyprland.enable = true;
 
   programs.firefox.enable = true;
 

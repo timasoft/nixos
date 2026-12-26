@@ -4,8 +4,6 @@ let
   cfg = ./noctalia;
 in
 {
-  home.packages = [ unstable.noctalia ];
-
   programs.noctalia = {
     enable = true;
 

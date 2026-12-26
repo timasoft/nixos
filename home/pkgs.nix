@@ -16,8 +16,6 @@
     telegram-desktop
     unstable.prismlauncher
     (unstable.discord.override { withVencord = true; })
-    # unstable.vesktop
-    # unstable.betterdiscordctl
     nvtopPackages.nvidia
     libreoffice
     git-lfs
