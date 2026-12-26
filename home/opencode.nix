@@ -1,5 +1,6 @@
 {
   unstable,
+  lib,
   ...
 }:
 
@@ -72,6 +73,11 @@ in
   programs.opencode = {
     enable = true;
     package = unstable.opencode;
+
+    web = {
+      enable = true;
+      extraArgs = [ "--service" ];
+    };
 
     settings = {
       model = "rustingstrata/qwen4-35b-a3b";
@@ -436,4 +442,6 @@ in
 
     context = ./opencode/AGENTS.md;
   };
+
+  systemd.user.services.opencode-web.Service.Restart = lib.mkForce "on-failure";
 }

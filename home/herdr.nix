@@ -1,4 +1,4 @@
-{ unstable, ... }:
+{ unstable, lib, ... }:
 
 {
   home.packages = [ unstable.herdr ];
@@ -30,6 +30,22 @@
         toast.delivery = "terminal";
         sound.enabled = true;
       };
+    };
+  };
+
+  systemd.user.services.herdr = {
+    Unit = {
+      Description = "Herdr server";
+    };
+
+    Service = {
+      ExecStart = "${lib.getExe unstable.herdr} server";
+      Restart = "on-failure";
+      RestartSec = 5;
+    };
+
+    Install = {
+      WantedBy = [ "default.target" ];
     };
   };
 }

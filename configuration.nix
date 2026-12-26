@@ -103,6 +103,7 @@
     ];
     packages = [ ];
     shell = "${pkgs.fish}/bin/fish";
+    linger = true;
   };
 
   environment.variables.EDITOR = "nvim";
