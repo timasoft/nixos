@@ -158,17 +158,10 @@
       {
         "AI/ML" = [
           {
-            "Unsloth Studio" = {
-              description = "LLM Fine-tuning Platform";
-              href = "http://10.1.1.195:8000";
-              icon = "http://10.1.1.195:8000/favicon.ico";
-            };
-          }
-          {
-            "Unsloth Jupyter" = {
-              description = "Jupyter Notebook";
+            "RustingStrata" = {
+              description = "Local LLM chat/API";
               href = "http://10.1.1.195:8080";
-              icon = "https://cdn.simpleicons.org/jupyter";
+              icon = "http://10.1.1.195:8080/favicon.ico";
             };
           }
           {
