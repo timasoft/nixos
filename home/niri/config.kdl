@@ -256,18 +256,16 @@ binds {
     // ======== LAUNCH ========
     Mod+A hotkey-overlay-title="kitty" { spawn "kitty"; }
     Mod+D hotkey-overlay-title="Launcher" { spawn "noctalia" "msg" "panel-toggle" "launcher"; }
-    Mod+Shift+D hotkey-overlay-title="wofi run" { spawn "wofi" "--show" "run"; }
     Mod+X hotkey-overlay-title="Power menu" { spawn "noctalia" "msg" "panel-toggle" "launcher" "/session"; }
     Mod+period hotkey-overlay-title="Emoji" { spawn "noctalia" "msg" "panel-toggle" "launcher" "/emo"; }
-    Mod+C hotkey-overlay-title="calc" { spawn-sh "~/.config/niri/wofi-calc.sh"; }
+    Mod+C hotkey-overlay-title="calc" { spawn "noctalia" "msg" "panel-toggle" "launcher" "/calc "; }
     Mod+N hotkey-overlay-title="Luciole" { spawn "luciole"; }
 
     // ======== VPN ========
     Mod+P hotkey-overlay-title="Toggle VPN" { spawn "vpn-toggle"; }
 
     // ======== CLIPBOARD ========
-    Mod+V hotkey-overlay-title="Clipboard" { spawn-sh "cliphist list | wofi --dmenu --cache-file=/dev/null | cliphist decode | wl-copy"; }
-    Mod+Shift+V hotkey-overlay-title="Clipboard with Noctalia" { spawn-sh "f=$(mktemp --suffix=.png); cliphist list | wofi --dmenu --cache-file=/dev/null | cliphist decode > $f && [ -s $f ] && noctalia msg annotate $f"; }
+    Mod+V hotkey-overlay-title="Clipboard" { spawn "noctalia" "msg" "panel-toggle" "clipboard"; }
 
     // ======== SCREENSHOTS ========
     Insert { screenshot; }

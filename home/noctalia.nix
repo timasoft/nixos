@@ -231,7 +231,9 @@ in
 
       shell = {
         avatar_path = ../assets/avatar.jpg;
-        clipboard_enabled = false;
+        clipboard_enabled = true;
+        clipboard_history_max_entries = 10000;
+        clipboard_image_action_command = "${unstable.noctalia}/bin/noctalia msg annotate {path}";
         date_format = "%a, %x";
         font_family = "Monocraft";
         niri_overview_close_on_launch_enabled = true;

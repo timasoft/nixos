@@ -41,8 +41,6 @@
     unstable.fetch
     pfetch
     gsimplecal
-    cliphist
-    wl-clipboard
     home-manager
     nftables
     neovim
@@ -51,7 +49,6 @@
     # hyprland-qt-support
     # hyprsysteminfo
     gpu-screen-recorder-gtk
-    libqalculate
     wget
     wf-recorder
     byedpi
