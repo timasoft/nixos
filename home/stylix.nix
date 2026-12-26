@@ -44,10 +44,7 @@
     };
 
     targets = {
-      hyprland.enable = false;
       waybar.enable = false;
-      swaync.enable = false;
-      hyprlock.enable = false;
       noctalia.enable = false;
       opencode.enable = false;
       kitty.variant256Colors = true;

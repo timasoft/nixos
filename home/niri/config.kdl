@@ -181,14 +181,6 @@ window-rule {
     match app-id=r#"^(discord|com\.discordapp\.Discord)$"# is-focused=false
     opacity 0.9
 }
-window-rule {
-    match app-id=r#"^vesktop$"# is-focused=true
-    opacity 0.95
-}
-window-rule {
-    match app-id=r#"^vesktop$"# is-focused=false
-    opacity 0.9
-}
 
 window-rule {
     match app-id=r#"^org\.pulseaudio\.pavucontrol$"#

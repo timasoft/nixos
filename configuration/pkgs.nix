@@ -13,7 +13,6 @@
   # $ nix search wget
   environment.systemPackages = with pkgs; [
     swaybg
-    # hyprshot
     zoxide
     vulkan-tools
     ly
@@ -27,7 +26,6 @@
     tokei
     git
     upower
-    swaynotificationcenter
     kitty
     mc
     yazi
@@ -38,13 +36,11 @@
     fastfetch
     unstable.fetch
     pfetch
-    gsimplecal
     home-manager
     nftables
     neovim
     flatpak
     fishPlugins.tide
-    # hyprsysteminfo
     gpu-screen-recorder-gtk
     wget
     byedpi
@@ -52,7 +48,6 @@
     ripgrep
     nix-output-monitor
     nvd
-    # hyprviz
     unstable.niri
     xdg-desktop-portal-gnome
     xwayland-satellite

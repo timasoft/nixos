@@ -18,12 +18,6 @@
           "gtk"
         ];
       };
-      hyprland = {
-        default = [
-          "hyprland"
-          "gtk"
-        ];
-      };
       common = {
         default = [ "gtk" ];
       };
