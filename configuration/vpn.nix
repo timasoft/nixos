@@ -64,7 +64,7 @@ in
             };
             utls = {
               enabled = true;
-              fingerprint = "chrome";
+              fingerprint = "firefox";
             };
           };
         }
