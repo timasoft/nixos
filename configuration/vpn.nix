@@ -77,6 +77,9 @@ in
       route = {
         rules = [
           {
+            action = "sniff";
+          }
+          {
             ip_cidr = [ "${s.vpsIp}/32" ];
             outbound = "direct-out";
           }
