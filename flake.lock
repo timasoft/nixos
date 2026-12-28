@@ -956,11 +956,11 @@
     "rustingstrata": {
       "flake": false,
       "locked": {
-        "lastModified": 1798157401,
-        "narHash": "sha256-Z+Gh7iI7pFjDH36w8Sk77ZY6vlc7Je/mos+FoVuqjoM=",
+        "lastModified": 1798371168,
+        "narHash": "sha256-1VG4QgVBW6ReMAfTJjrrRQC5LzYeYTA87gOe+GQisws=",
         "owner": "RustingStudio",
         "repo": "RustingStrata",
-        "rev": "29d5097ca2722f511c42cdb5714675a544079539",
+        "rev": "5090dc56fc3c2c7c2618be8ec08003255ce6c7ca",
         "type": "github"
       },
       "original": {
