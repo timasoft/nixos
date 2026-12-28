@@ -36,6 +36,7 @@
     fastfetch
     unstable.fetch
     pfetch
+    wl-clipboard
     home-manager
     nftables
     neovim
