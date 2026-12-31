@@ -3,7 +3,6 @@ input {
     keyboard {
         xkb {
             layout "us,ru"
-            options "grp:alt_shift_toggle"
         }
         numlock
         repeat-delay 600
@@ -70,6 +69,7 @@ layout {
     }
 
     background-color "transparent"
+    fullscreen-backdrop-color "transparent"
 }
 
 // ==================== DECORATIONS ====================
@@ -289,6 +289,18 @@ binds {
 
     // ======== OVERVIEW ========
     Mod+O repeat=false { toggle-overview; }
+    Mod {
+        release {
+            toggle-overview;
+        }
+    }
+
+    // ======== LAYOUT SWITCH ========
+    Alt+Shift {
+        release {
+            switch-layout "next";
+        }
+    }
 
     // ======== CONSUME / EXPEL WINDOWS ========
     Mod+BracketLeft  { consume-or-expel-window-left; }
