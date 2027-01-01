@@ -8,7 +8,8 @@
     config = {
       vo = "gpu-next";
       gpu-api = "vulkan";
-      hwdec = "nvdec-copy";
+      vulkan-device = "Intel(R) Graphics (RPL-P)";
+      hwdec = "vaapi-copy";
 
       dither-depth = 10;
       deband = true;
